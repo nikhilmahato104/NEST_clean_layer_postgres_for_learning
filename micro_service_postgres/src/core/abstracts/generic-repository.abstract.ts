@@ -2,6 +2,10 @@
  * CORE LAYER: the repository contract every database must implement.
  * No database imports here (no typeorm, no mongoose). Use-cases depend on this
  * contract, never on the Postgres implementation.
+ *
+ * Only list methods that EVERY database can honour. A database-specific
+ * feature (Mongo aggregation pipelines, SQL joins/reports) belongs in an
+ * entity-specific repository, not in this shared contract.
  */
 
 export interface PaginatedResult<T> {
@@ -59,20 +63,4 @@ export abstract class IGenericRepository<T> {
   abstract findUnique(data: any, session?: any): Promise<T | null>;
 
   abstract updateMany(filter: any, update: any, session?: any): Promise<any>;
-
-  abstract aggregate<R = any>(pipeline: any[], session?: any): Promise<R[]>;
-
-  abstract aggregateWithPagination<R = any>(
-    pipeline: any[],
-    page?: number,
-    limit?: number,
-  ): Promise<PaginatedResult<R>>;
-
-  abstract buildLookupStage(
-    from: string,
-    localField: string,
-    foreignField?: string,
-    as?: string,
-    preserveNull?: boolean,
-  ): any[];
 }

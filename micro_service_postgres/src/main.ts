@@ -13,7 +13,7 @@ async function bootstrap() {
   // API docs are for development only.
   if (!isProduction) {
     const swaggerConfig = new DocumentBuilder()
-      .setTitle("Student API (PostgreSQL)")
+      .setTitle("API (PostgreSQL)")
       .setDescription(
         [
           "Every response uses the same JSON envelope.",

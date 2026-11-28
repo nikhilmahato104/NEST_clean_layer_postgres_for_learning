@@ -1,0 +1,1493 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f4ef; --surface:#ffffff; --surface-2:#efece5; --text:#1f1d1a; --muted:#5d584f;
+  --border:#ddd8cd; --accent:#c2410c; --accent-soft:#fde8dc; --link:#1d4ed8;
+  --code-bg:#1e1e24; --code-text:#e6e4df; --code-c:#8a8f98; --code-k:#ff9e64; --code-s:#9ece6a; --code-d:#7dcfff; --code-n:#e0af68;
+  --http:#2563eb; --http-bg:#e3ecfd;
+  --app:#15803d; --app-bg:#dcf3e3;
+  --core:#a16207; --core-bg:#fbf0d0;
+  --infra:#b91c1c; --infra-bg:#fbe0e0;
+  --comp:#6d28d9; --comp-bg:#ece4fc;
+  --ok:#15803d; --bad:#b91c1c; --warn:#a16207;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15161a; --surface:#1d1f24; --surface-2:#25282e; --text:#ebe8e2; --muted:#a8a399;
+    --border:#33363d; --accent:#fb923c; --accent-soft:#3a2516; --link:#93b4ff;
+    --code-bg:#101115; --code-text:#e6e4df;
+    --http:#7aa7ff; --http-bg:#1b2840;
+    --app:#5fd18b; --app-bg:#16301f;
+    --core:#f0c454; --core-bg:#342a12;
+    --infra:#ff8a8a; --infra-bg:#3a1a1a;
+    --comp:#b99bff; --comp-bg:#2a2140;
+    --ok:#5fd18b; --bad:#ff8a8a; --warn:#f0c454;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15161a; --surface:#1d1f24; --surface-2:#25282e; --text:#ebe8e2; --muted:#a8a399;
+  --border:#33363d; --accent:#fb923c; --accent-soft:#3a2516; --link:#93b4ff;
+  --code-bg:#101115; --code-text:#e6e4df;
+  --http:#7aa7ff; --http-bg:#1b2840;
+  --app:#5fd18b; --app-bg:#16301f;
+  --core:#f0c454; --core-bg:#342a12;
+  --infra:#ff8a8a; --infra-bg:#3a1a1a;
+  --comp:#b99bff; --comp-bg:#2a2140;
+  --ok:#5fd18b; --bad:#ff8a8a; --warn:#f0c454;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Noto Sans Devanagari","Nirmala UI","Mangal",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+code,pre,.mono{font-family:"JetBrains Mono",Consolas,"Cascadia Code",monospace}
+:not(pre)>code{background:var(--surface-2);border:1px solid var(--border);padding:.05em .4em;border-radius:5px;font-size:.86em;white-space:nowrap}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:1fr;gap:32px}
+@media(min-width:1040px){.wrap{grid-template-columns:250px minmax(0,1fr)}}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.brand{font-weight:700;font-size:15px;display:flex;gap:8px;align-items:center}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.theme-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:8px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+
+/* sidebar */
+nav.toc{display:none}
+@media(min-width:1040px){
+  nav.toc{display:block;position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;padding:24px 0;font-size:14.5px}
+}
+nav.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+nav.toc li{counter-increment:t}
+nav.toc a{display:flex;gap:8px;padding:5px 10px;border-radius:7px;color:var(--muted);text-decoration:none;line-height:1.45}
+nav.toc a::before{content:counter(t);min-width:18px;color:var(--accent);font-weight:600}
+nav.toc a:hover,nav.toc a.active{background:var(--surface);color:var(--text)}
+details.toc-mobile{margin:20px 0 0;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 16px}
+@media(min-width:1040px){details.toc-mobile{display:none}}
+details.toc-mobile summary{cursor:pointer;font-weight:600}
+details.toc-mobile ol{margin:8px 0 4px;padding-left:22px;font-size:15px}
+
+main{min-width:0;padding-bottom:80px}
+.hero{padding:40px 0 8px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--accent);background:var(--accent-soft);padding:3px 10px;border-radius:99px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.25;margin:14px 0 10px;letter-spacing:-.01em}
+.lead{font-size:19px;color:var(--muted);max-width:760px;margin:0}
+section{padding-top:56px;scroll-margin-top:60px}
+h2{font-size:clamp(24px,3.4vw,31px);line-height:1.35;margin:0 0 6px;display:flex;align-items:baseline;gap:12px}
+h2 .num{font-size:.7em;color:var(--accent);font-family:"JetBrains Mono",monospace}
+.sub{color:var(--muted);margin:0 0 22px}
+h3{font-size:20px;margin:28px 0 8px;line-height:1.4}
+h4{font-size:17px;margin:18px 0 6px}
+p{margin:0 0 14px}
+ul,ol{padding-left:24px;margin:0 0 14px}
+li{margin:4px 0}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow);margin:0 0 16px}
+.grid{display:grid;gap:14px}
+@media(min-width:720px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+.note{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0}
+.note.ok{border-color:var(--ok);background:var(--app-bg)}
+.note.bad{border-color:var(--bad);background:var(--infra-bg)}
+.note.info{border-color:var(--http);background:var(--http-bg)}
+.note b:first-child{display:block;margin-bottom:2px}
+
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 9px;border-radius:99px;vertical-align:middle;white-space:nowrap}
+.t-http{color:var(--http);background:var(--http-bg)}
+.t-app{color:var(--app);background:var(--app-bg)}
+.t-core{color:var(--core);background:var(--core-bg)}
+.t-infra{color:var(--infra);background:var(--infra-bg)}
+.t-comp{color:var(--comp);background:var(--comp-bg)}
+
+/* code */
+pre{background:var(--code-bg);color:var(--code-text);border-radius:12px;padding:16px 18px;overflow:auto;font-size:13.8px;line-height:1.6;margin:10px 0 16px;tab-size:2}
+pre .c{color:var(--code-c);font-style:italic}
+pre .k{color:var(--code-k)}
+pre .s{color:var(--code-s)}
+pre .d{color:var(--code-d)}
+pre .n{color:var(--code-n)}
+.file{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted);margin:14px 0 -4px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.file::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--accent)}
+
+/* tree */
+.tree{font-family:"JetBrains Mono",monospace;font-size:13.6px;line-height:1.85;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;overflow:auto;white-space:pre}
+.tree .hl{font-weight:600}
+.tree .cm{color:var(--muted)}
+
+/* table */
+.tbl-wrap{overflow-x:auto;margin:8px 0 18px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:560px}
+th,td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
+th{background:var(--surface-2);font-weight:600}
+tr:last-child td{border-bottom:none}
+
+/* analogy */
+.ana{display:grid;gap:10px}
+@media(min-width:720px){.ana{grid-template-columns:1fr 1fr}}
+.ana-row{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.ana-ico{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.ana-row b{display:block}
+.ana-row span{color:var(--muted);font-size:15px}
+
+/* diagrams */
+.diagram{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;margin:10px 0 18px;overflow-x:auto}
+.diagram svg{display:block;width:100%;height:auto}
+.diagram.min640 svg{min-width:640px}
+.caption{font-size:14px;color:var(--muted);text-align:center;margin-top:6px}
+svg text{font-family:"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;fill:var(--text)}
+svg .mono{font-family:"JetBrains Mono",Consolas,monospace}
+svg .muted{fill:var(--muted)}
+svg .stroke{stroke:var(--border)}
+svg .line{stroke:var(--muted);fill:none}
+
+/* journey */
+.journey{display:grid;gap:18px}
+@media(min-width:900px){.journey{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}}
+.flow{display:flex;flex-direction:column;gap:0}
+.fnode{position:relative;border:1.5px solid var(--border);background:var(--surface);border-radius:11px;padding:9px 14px;margin-bottom:22px;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
+.fnode:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-23px;transform:translateX(-50%);color:var(--muted);font-size:16px}
+.fnode .fn-t{font-weight:600;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fnode .fn-f{font-family:"JetBrains Mono",monospace;font-size:12.3px;color:var(--muted)}
+.fnode.on{border-color:var(--accent);background:var(--accent-soft);transform:translateX(4px)}
+.fnode.err.on{border-color:var(--bad);background:var(--infra-bg)}
+.fnode.err{border-style:dashed}
+.step-panel{position:sticky;top:76px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+.step-panel h4{margin:4px 0 8px;font-size:19px}
+.step-count{font-size:13px;font-weight:600;color:var(--accent)}
+.step-btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn{border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:9px;padding:7px 14px;font:inherit;font-size:15px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.step-panel pre{font-size:12.8px}
+
+/* tracking steps */
+.track{counter-reset:s;list-style:none;padding:0;margin:0}
+.track>li{counter-increment:s;position:relative;padding:0 0 22px 52px;margin:0}
+.track>li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center;font-size:16px}
+.track>li::after{content:"";position:absolute;left:17px;top:40px;bottom:4px;width:2px;background:var(--border)}
+.track>li:last-child::after{display:none}
+.track h4{margin:4px 0 6px}
+kbd{font-family:"JetBrains Mono",monospace;font-size:12.5px;background:var(--surface);border:1px solid var(--border);border-bottom-width:2px;border-radius:5px;padding:1px 6px;white-space:nowrap}
+
+/* tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 0}
+.tab{border:1px solid var(--border);background:var(--surface);color:var(--muted);padding:6px 14px;border-radius:9px 9px 0 0;font:inherit;font-size:15px;cursor:pointer;border-bottom:none}
+.tab.on{background:var(--code-bg);color:var(--code-text);border-color:var(--code-bg)}
+.tabpane{display:none}.tabpane.on{display:block}
+.tabpane pre{margin-top:0;border-top-left-radius:0}
+
+/* three boxes */
+.chain{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:10px 0 16px}
+.chain .box{flex:1 1 200px;border-radius:12px;padding:14px;border:1.5px solid}
+.chain .arr{align-self:center;font-size:22px;color:var(--muted);flex:none}
+.box.http{border-color:var(--http);background:var(--http-bg)}
+.box.app{border-color:var(--app);background:var(--app-bg)}
+.box.core{border-color:var(--core);background:var(--core-bg)}
+.box.infra{border-color:var(--infra);background:var(--infra-bg)}
+.box.comp{border-color:var(--comp);background:var(--comp-bg)}
+.box h5{margin:0 0 4px;font-size:15.5px}
+.box p{margin:0;font-size:14.5px}
+.box pre{margin:8px 0 0;font-size:12.5px;padding:10px 12px}
+
+.filecard{border-left:5px solid var(--border)}
+.filecard.http{border-left-color:var(--http)}
+.filecard.app{border-left-color:var(--app)}
+.filecard.core{border-left-color:var(--core)}
+.filecard.infra{border-left-color:var(--infra)}
+.filecard.comp{border-left-color:var(--comp)}
+.filecard h3{margin-top:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.qa{display:grid;gap:4px 14px;grid-template-columns:1fr;margin:8px 0}
+@media(min-width:720px){.qa{grid-template-columns:150px 1fr}}
+.qa dt{font-weight:600;color:var(--muted);font-size:15px}
+.qa dd{margin:0 0 6px}
+
+footer{border-top:1px solid var(--border);margin-top:60px;padding:24px 0;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-in">
+  <div class="brand"><span class="dot"></span>Documentation</div>
+  <button class="theme-btn" id="themeBtn" type="button">🌓 थीम</button>
+</div></div>
+
+<div class="wrap">
+<nav class="toc" aria-label="विषय-सूची">
+  <ol>
+    <li><a href="#story">एक कहानी: Restaurant</a></li>
+    <li><a href="#tree">Folder structure</a></li>
+    <li><a href="#layers">Layers और Dependency Rule</a></li>
+    <li><a href="#basics">Nest के 5 basic शब्द</a></li>
+    <li><a href="#files">हर file बारी-बारी</a></li>
+    <li><a href="#di">Module और DI की wiring</a></li>
+    <li><a href="#express">Express बनाम Nest</a></li>
+    <li><a href="#journey">POST /api/students का सफ़र</a></li>
+    <li><a href="#tracking">Endpoint से code तक पहुँचना</a></li>
+    <li><a href="#dto">DTO क्यों ज़रूरी है</a></li>
+    <li><a href="#applayer">Application layer क्या है</a></li>
+    <li><a href="#safe">यह design safe क्यों है</a></li>
+    <li><a href="#newfeature">नया feature कैसे जोड़ें</a></li>
+    <li><a href="#mistakes">Juniors की आम गलतियाँ</a></li>
+    <li><a href="#evcity">evcityride से तुलना</a></li>
+    <li><a href="#glossary">शब्दकोश</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="hero">
+  <span class="eyebrow">micro_service_postgres · Student CRUD</span>
+  <h1>NestJS आर्किटेक्चर, बिल्कुल शुरुआत से</h1>
+  <p class="lead">इस project की हर file और हर folder क्यों है, एक request controller से database तक कैसे जाती है, और किसी भी API से उसका code कैसे ढूँढें। सब कुछ आसान हिंदी में, इसी project के असली code के साथ।</p>
+  <details class="toc-mobile"><summary>📑 विषय-सूची</summary>
+    <ol>
+      <li><a href="#story">एक कहानी: Restaurant</a></li><li><a href="#tree">Folder structure</a></li>
+      <li><a href="#layers">Layers और Dependency Rule</a></li><li><a href="#basics">Nest के 5 basic शब्द</a></li>
+      <li><a href="#files">हर file बारी-बारी</a></li><li><a href="#di">Module और DI की wiring</a></li>
+      <li><a href="#express">Express बनाम Nest</a></li><li><a href="#journey">POST /api/students का सफ़र</a></li>
+      <li><a href="#tracking">Endpoint से code तक पहुँचना</a></li><li><a href="#dto">DTO क्यों ज़रूरी है</a></li>
+      <li><a href="#applayer">Application layer क्या है</a></li><li><a href="#safe">यह design safe क्यों है</a></li>
+      <li><a href="#newfeature">नया feature कैसे जोड़ें</a></li><li><a href="#mistakes">Juniors की आम गलतियाँ</a></li>
+      <li><a href="#evcity">evcityride से तुलना</a></li><li><a href="#glossary">शब्दकोश</a></li>
+    </ol>
+  </details>
+</header>
+
+<!-- ============================ 1 STORY ============================ -->
+<section id="story">
+  <h2><span class="num">01</span>पहले एक कहानी: Restaurant</h2>
+  <p class="sub">Code देखने से पहले पूरे आर्किटेक्चर को एक restaurant की तरह समझिए। आगे हर file इसी कहानी के किसी किरदार से जुड़ेगी।</p>
+
+  <div class="ana">
+    <div class="ana-row"><div class="ana-ico">🧑</div><div><b>Customer = Client</b><span>Postman, React app या mobile app, यानी जो API को call करता है।</span></div></div>
+    <div class="ana-row"><div class="ana-ico">📝</div><div><b>Order form = DTO</b><span>एक तय format: कौन-कौन से खाने हैं, कितनी मात्रा। गलत भरा तो order वापस।</span></div></div>
+    <div class="ana-row"><div class="ana-ico">💂</div><div><b>गेट का Guard = ValidationPipe / AuthGuard</b><span>Order form ठीक से भरा है या नहीं, और customer के पास entry pass (JWT) है या नहीं, यह पहले ही जाँच लेता है।</span></div></div>
+    <div class="ana-row"><div class="ana-ico">🤵</div><div><b>Waiter = Controller</b><span>Order लेता है, किचन तक पहुँचाता है, खाना वापस लाता है। <b>खुद खाना नहीं बनाता।</b></span></div></div>
+    <div class="ana-row"><div class="ana-ico">👨‍🍳</div><div><b>Head Chef = Use-case</b><span>असली नियम यहीं हैं, जैसे "एक registration number सिर्फ़ एक student का होगा"।</span></div></div>
+    <div class="ana-row"><div class="ana-ico">🔪</div><div><b>Chef का सब्ज़ी काटना = Mapping (use-case के अंदर)</b><span>Chef खुद ही कच्चे माल (DTO) को सही shape (Entity) में काटता है, जैसे <code>"15-08-2005"</code> को असली <code>Date</code> में बदलना। इसके लिए अलग staff नहीं रखा गया।</span></div></div>
+    <div class="ana-row"><div class="ana-ico">📋</div><div><b>Store-room की माँग पर्ची = IDataServices / IGenericRepository</b><span>Chef बस लिखता है "2 kg आलू चाहिए"। उसे नहीं पता godown कहाँ है या किसका है।</span></div></div>
+    <div class="ana-row"><div class="ana-ico">📦</div><div><b>Store keeper = PostgresGenericRepository</b><span>पर्ची पढ़कर असली godown से सामान लाता है, यानी SQL query चलाता है।</span></div></div>
+    <div class="ana-row"><div class="ana-ico">🏭</div><div><b>Godown = PostgreSQL</b><span>जहाँ data सच में रखा है। <code>model/student.ts</code> बताता है कि किस shelf पर क्या रखा है।</span></div></div>
+    <div class="ana-row"><div class="ana-ico">👔</div><div><b>Manager = Module + DI</b><span>Staff को hire करता है और बताता है कि कौन किसके साथ काम करेगा। किसी को खुद किसी को बुलाना नहीं पड़ता।</span></div></div>
+    <div class="ana-row"><div class="ana-ico">🚪</div><div><b>Restaurant खोलना = main.ts</b><span>सुबह shutter उठाना: app बनाना, port पर सुनना, Swagger चालू करना।</span></div></div>
+    <div class="ana-row"><div class="ana-ico">☎️</div><div><b>Complaint desk = GlobalExceptionFilter</b><span>कुछ भी गड़बड़ हो, customer को हमेशा एक ही साफ़ format में जवाब मिलता है।</span></div></div>
+  </div>
+
+  <div class="note info"><b>सबसे ज़रूरी बात</b>हर किरदार का <b>एक ही काम</b> है। Waiter खाना नहीं बनाता और chef godown नहीं जाता। इसे <b>Separation of Concerns</b> कहते हैं, और पूरा आर्किटेक्चर इसी सोच पर बना है।</div>
+</section>
+
+<!-- ============================ 2 TREE ============================ -->
+<section id="tree">
+  <h2><span class="num">02</span>Folder structure: कौन सा folder किस layer का है</h2>
+  <p class="sub">रंगों पर ध्यान दीजिए। हर रंग एक layer है, और आगे पूरी guide में यही रंग इस्तेमाल होंगे।</p>
+  <p>
+    <span class="tag t-http">🟦 HTTP / Presentation</span>
+    <span class="tag t-app">🟩 Application (Use-case)</span>
+    <span class="tag t-core">🟨 Core / Domain</span>
+    <span class="tag t-infra">🟥 Infrastructure (Framework)</span>
+    <span class="tag t-comp">🟪 Composition / Config</span>
+  </p>
+<div class="tree">micro_service_postgres/
+├── <span class="hl">src/</span>
+│   ├── <span class="hl">main.ts</span>                         <span class="cm">← 🚪 app यहाँ से शुरू होता है</span>
+│   ├── <span class="hl">app.module.ts</span>                   <span class="cm">← 👔 root module, सबको जोड़ता है</span>
+│   ├── app.controller.ts / app.service.ts <span class="cm">← GET / (hello world)</span>
+│   │
+│   ├── <span class="hl" style="color:var(--http)">controllers/</span>                    <span class="cm">🟦 HTTP layer: request अंदर, response बाहर</span>
+│   │   ├── student.controller.ts       <span class="cm">← /api/students के सारे routes</span>
+│   │   │                               <span class="cm">   (Swagger decorators हर method के ऊपर inline)</span>
+│   │   └── common/
+│   │       ├── http.providers.ts       <span class="cm">← global ValidationPipe + ExceptionFilter</span>
+│   │       ├── global-exception.filter.ts <span class="cm">← हर error को एक format में बदलता है</span>
+│   │       ├── http-response.ts        <span class="cm">← success वाला { success, message, data }</span>
+│   │       └── auth.guard.ts           <span class="cm">← JWT check (ज़रूरत पड़ने पर)</span>
+│   │
+│   ├── <span class="hl" style="color:var(--app)">use-cases/</span>                      <span class="cm">🟩 Application layer: business नियम</span>
+│   │   └── student/
+│   │       ├── student.use-case.ts     <span class="cm">← नियम + DTO→Entity mapping</span>
+│   │       └── student-use-cases.module.ts <span class="cm">← हर feature में बस ये 2 files</span>
+│   │
+│   ├── <span class="hl" style="color:var(--core)">core/</span>                           <span class="cm">🟨 सबसे अंदर की layer, किसी पर निर्भर नहीं</span>
+│   │   ├── entities/student.entity.ts  <span class="cm">← business object (plain class)</span>
+│   │   ├── dtos/student.dto.ts         <span class="cm">← input के नियम (validation)</span>
+│   │   ├── dtos/pagination-query.dto.ts
+│   │   ├── abstracts/
+│   │   │   ├── data-service.abstract.ts      <span class="cm">← IDataServices (contract)</span>
+│   │   │   └── generic-repository.abstract.ts <span class="cm">← IGenericRepository&lt;T&gt; (contract)</span>
+│   │   └── errors/domain.error.ts      <span class="cm">← NotFoundError, ConflictError</span>
+│   │
+│   ├── <span class="hl" style="color:var(--infra)">frameworks/</span>                     <span class="cm">🟥 असली database का code</span>
+│   │   └── postgres/
+│   │       ├── model/student.ts        <span class="cm">← table "students" की mapping (TypeORM)</span>
+│   │       ├── postgres-generic-repository.ts <span class="cm">← contract का Postgres implementation</span>
+│   │       ├── postgres-data-services.service.ts
+│   │       └── postgres-data-service.module.ts <span class="cm">← DB connection + binding</span>
+│   │
+│   └── <span class="hl" style="color:var(--comp)">services/</span>                       <span class="cm">🟪 जोड़ने वाला code</span>
+│       ├── config/                     <span class="cm">← .env से typed config</span>
+│       └── data-services/data-services.module.ts <span class="cm">← "कौन सा DB?" का फ़ैसला</span>
+│
+├── migrations/*.sql                    <span class="cm">← table बनाने वाली SQL</span>
+├── .env.dev / .env.prod                <span class="cm">← DATABASE_URL, TOKEN_SECRET</span>
+└── docs/                               <span class="cm">← यह guide</span></div>
+</section>
+
+<!-- ============================ 3 LAYERS ============================ -->
+<section id="layers">
+  <h2><span class="num">03</span>Layers और Dependency Rule</h2>
+  <p class="sub">Clean Architecture को प्याज़ की तरह सोचिए। बीच में सबसे कीमती चीज़ (business) है, और बाहर की परतें बदलती रह सकती हैं।</p>
+
+  <div class="diagram">
+  <svg viewBox="0 0 760 520" role="img" aria-label="Clean architecture की परतें: बीच में core, उसके बाहर use-cases, सबसे बाहर controllers और frameworks">
+    <defs>
+      <marker id="arrIn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker>
+    </defs>
+    <!-- outer ring split -->
+    <path d="M260,15 A245,245 0 0,0 260,505 L260,405 A145,145 0 0,1 260,115 Z" style="fill:var(--http-bg);stroke:var(--http);stroke-width:1.5"/>
+    <path d="M260,15 A245,245 0 0,1 260,505 L260,405 A145,145 0 0,0 260,115 Z" style="fill:var(--infra-bg);stroke:var(--infra);stroke-width:1.5"/>
+    <circle cx="260" cy="260" r="145" style="fill:var(--app-bg);stroke:var(--app);stroke-width:1.5"/>
+    <circle cx="260" cy="260" r="78" style="fill:var(--core-bg);stroke:var(--core);stroke-width:1.5"/>
+
+    <text x="260" y="246" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--core)">CORE</text>
+    <text x="260" y="268" text-anchor="middle" font-size="12">Entity · DTO</text>
+    <text x="260" y="286" text-anchor="middle" font-size="12">Abstracts · Errors</text>
+
+    <text x="260" y="142" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--app)">USE-CASES</text>
+    <text x="260" y="160" text-anchor="middle" font-size="11.5">StudentUseCases</text>
+
+    <text x="65" y="250" text-anchor="middle" font-size="12.5" font-weight="700" style="fill:var(--http)">CONTROLLERS</text>
+    <text x="65" y="270" text-anchor="middle" font-size="11.5">HTTP · Pipe</text>
+    <text x="65" y="288" text-anchor="middle" font-size="11.5">Filter · Guard</text>
+
+    <text x="455" y="250" text-anchor="middle" font-size="12.5" font-weight="700" style="fill:var(--infra)">FRAMEWORKS</text>
+    <text x="455" y="270" text-anchor="middle" font-size="11.5">Postgres</text>
+    <text x="455" y="288" text-anchor="middle" font-size="11.5">TypeORM · Model</text>
+
+    <!-- inward arrows -->
+    <line x1="112" y1="330" x2="195" y2="298" stroke-width="2.5" style="stroke:var(--accent)" marker-end="url(#arrIn)"/>
+    <line x1="408" y1="330" x2="325" y2="298" stroke-width="2.5" style="stroke:var(--accent)" marker-end="url(#arrIn)"/>
+    <line x1="260" y1="166" x2="260" y2="190" stroke-width="2.5" style="stroke:var(--accent)" marker-end="url(#arrIn)"/>
+
+    <!-- legend on right -->
+    <g transform="translate(540,60)">
+      <text x="0" y="0" font-size="16" font-weight="700">Dependency Rule</text>
+      <text x="0" y="28" font-size="13.5">→ नारंगी तीर = "import करता है"</text>
+      <text x="0" y="52" font-size="13.5">तीर हमेशा <tspan font-weight="700">अंदर</tspan> की तरफ़ जाते हैं।</text>
+      <text x="0" y="90" font-size="13.5" class="muted">Core किसी को import नहीं करता।</text>
+      <text x="0" y="112" font-size="13.5" class="muted">Use-case सिर्फ़ Core को जानता है।</text>
+      <text x="0" y="134" font-size="13.5" class="muted">Controller → Use-case + Core।</text>
+      <text x="0" y="156" font-size="13.5" class="muted">Frameworks → Core के contract</text>
+      <text x="0" y="176" font-size="13.5" class="muted">को implement करता है।</text>
+      <text x="0" y="220" font-size="13.5" font-weight="600">नतीजा:</text>
+      <text x="0" y="244" font-size="13.5">Postgres बदलो तो</text>
+      <text x="0" y="266" font-size="13.5">Use-case नहीं बदलता।</text>
+      <text x="0" y="300" font-size="13.5">Express बदलो (या GraphQL लाओ)</text>
+      <text x="0" y="322" font-size="13.5">तो भी Use-case नहीं बदलता।</text>
+    </g>
+  </svg>
+  <div class="caption">Clean Architecture के छल्ले। बाहर की परत अंदर वाली पर निर्भर होती है, उल्टा कभी नहीं।</div>
+  </div>
+
+  <h3>कौन किसे import कर सकता है?</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>Layer</th><th>✅ Import कर सकता है</th><th>❌ कभी import नहीं करेगा</th></tr>
+    <tr><td><span class="tag t-core">core/</span></td><td>सिर्फ़ validation libraries (class-validator, swagger decorators, DTO के लिए)</td><td>typeorm, express, use-cases, controllers, frameworks</td></tr>
+    <tr><td><span class="tag t-app">use-cases/</span></td><td><code>core/*</code>, <code>@Injectable</code></td><td><code>typeorm</code>, <code>express</code>, <code>HttpException</code>, <code>frameworks/*</code></td></tr>
+    <tr><td><span class="tag t-http">controllers/</span></td><td><code>use-cases/*</code>, <code>core/dtos</code>, <code>@nestjs/common</code></td><td><code>frameworks/*</code>, <code>typeorm</code> (DB से सीधी बात नहीं)</td></tr>
+    <tr><td><span class="tag t-infra">frameworks/</span></td><td><code>core/abstracts</code>, <code>core/entities</code>, <code>typeorm</code></td><td><code>use-cases/*</code>, <code>controllers/*</code></td></tr>
+    <tr><td><span class="tag t-comp">services/</span></td><td>frameworks के modules (सिर्फ़ जोड़ने के लिए)</td><td>business logic</td></tr>
+  </table></div>
+  <div class="note"><b>याद रखने का तरीका</b>अगर <code>student.use-case.ts</code> में कभी <code>import ... from "typeorm"</code> दिखे, तो समझिए नियम टूट गया है। यह उस file की ऊपर लिखी comment में भी साफ़ लिखा है: <i>"Forbidden: typeorm, express, HttpException, concrete services."</i></div>
+</section>
+
+<!-- ============================ 4 BASICS ============================ -->
+<section id="basics">
+  <h2><span class="num">04</span>Nest के 5 basic शब्द</h2>
+  <p class="sub">पूरा Nest इन्हीं पाँच चीज़ों पर चलता है। इन्हें समझ लिया तो बाकी आसान है।</p>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="margin-top:0">1. Decorator <code>@Something()</code></h3>
+      <p>Decorator एक <b>sticker</b> की तरह है जो class या method पर लगाया जाता है। इससे Nest को पता चलता है कि यह चीज़ क्या है।</p>
+<pre><code class="ts">@Controller("api/students") // "यह class एक waiter है, इस पते की"
+@Post()                     // "यह method POST सुनेगा"
+@Body() dto                 // "request body यहाँ डालो"
+@Injectable()               // "Nest, इसे तुम बनाओ और बाँटो"</code></pre>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">2. Module <code>@Module()</code></h3>
+      <p>Module एक <b>department</b> है, जैसे "Student department"। यह चार बातें बताता है:</p>
+      <ul>
+        <li><b>imports</b>: बाहर से किस department की मदद चाहिए</li>
+        <li><b>providers</b>: इस department के अपने staff (services)</li>
+        <li><b>controllers</b>: इसके waiters</li>
+        <li><b>exports</b>: कौन सा staff दूसरे department को उधार दे सकते हैं</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">3. Provider</h3>
+      <p>हर वह class जिस पर <code>@Injectable()</code> लगा हो और जो किसी module के <code>providers</code> में लिखी हो। जैसे <code>StudentUseCases</code> और <code>PostgresDataServices</code>। Nest इनका <b>एक ही object</b> (singleton) बनाकर सबको बाँटता है।</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">4. Controller</h3>
+      <p>HTTP request सुनने वाली class। URL और method (GET/POST/...) को किसी function से जोड़ती है। इसका काम बस <b>लेना, आगे भेजना, और लौटाना</b> है।</p>
+    </div>
+    <div class="card" style="grid-column:1/-1">
+      <h3 style="margin-top:0">5. Dependency Injection (DI): सबसे बड़ा जादू</h3>
+      <p>Express में आप खुद <code>new</code> करते हैं। Nest में आप सिर्फ़ <b>constructor में माँगते हैं</b> और Nest खुद बनाकर दे देता है।</p>
+<pre><code class="ts">// ❌ बिना DI (Express style) — class खुद अपनी dependency बनाती है
+class StudentUseCases {
+  private db = new PostgresDataServices(new Pool(...)); // Postgres से चिपक गई!
+}
+
+// ✅ DI के साथ (इस project में) — class सिर्फ़ माँगती है
+@Injectable()
+export class StudentUseCases {
+  constructor(
+    private readonly dataServices: IDataServices, // "मुझे कोई data service दो"
+  ) {}
+}</code></pre>
+      <p>फ़ायदा: <code>StudentUseCases</code> को पता ही नहीं कि असल में Postgres मिला है। Test में आप fake data service दे सकते हैं, और कल MongoDB दे सकते हैं, use-case का code बिना बदले।</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 5 FILES ============================ -->
+<section id="files">
+  <h2><span class="num">05</span>हर file बारी-बारी (baby steps)</h2>
+  <p class="sub">उसी क्रम में जिसमें app start होता है और request चलती है। हर card में चार सवाल: <b>क्या है, code, क्यों ज़रूरी, क्या गलती न करें।</b></p>
+
+  <!-- main.ts -->
+  <div class="card filecard comp">
+    <h3>🚪 main.ts <span class="tag t-comp">Entry point</span></h3>
+    <dl class="qa">
+      <dt>क्या है?</dt><dd>App का पहला file। <code>npm run start:dev</code> चलाते ही यही चलता है। इसका काम restaurant का shutter उठाना है।</dd>
+      <dt>क्या करता है?</dt><dd>
+        <ol style="margin:0">
+          <li><code>NestFactory.create(AppModule)</code>: पूरा app बनाता है। सारे modules पढ़ता है और सबके objects बनाकर जोड़ देता है (DI)।</li>
+          <li><code>enableCors()</code>: browser से दूसरे domain की request allow करता है।</li>
+          <li>Production नहीं है तो Swagger <code>/api</code> पर चालू करता है।</li>
+          <li><code>app.listen(port)</code>: dev में 3005 और prod में 3006 port पर सुनता है।</li>
+        </ol></dd>
+      <dt>Express से तुलना</dt><dd>Express के <code>const app = express(); app.listen(3000)</code> जैसा ही है। फ़र्क इतना है कि routes यहाँ नहीं लिखे जाते, वे modules से अपने-आप आ जाते हैं।</dd>
+    </dl>
+<div class="file">src/main.ts</div>
+<pre><code class="ts">async function bootstrap() {
+  const app = await NestFactory.create(AppModule); // पूरा पेड़ AppModule से शुरू
+  app.enableCors();
+  if (!isProduction) { SwaggerModule.setup("api", app, ...); } // सिर्फ़ dev में docs
+  await app.listen(port);
+}
+bootstrap();</code></pre>
+  </div>
+
+  <!-- app.module.ts -->
+  <div class="card filecard comp">
+    <h3>👔 app.module.ts <span class="tag t-comp">Root module / Composition root</span></h3>
+    <dl class="qa">
+      <dt>क्या है?</dt><dd>पेड़ की जड़। Nest यहीं से शुरू करता है और <code>imports</code> के सहारे बाकी सारे modules तक पहुँचता है।</dd>
+      <dt>इसमें क्या है?</dt><dd>
+        <ul style="margin:0">
+          <li><code>ConfigModule.forRoot</code>: <code>.env.dev</code> या <code>.env.prod</code> पढ़ता है।</li>
+          <li><code>AppConfigModule</code>: typed config देता है (<code>DATABASE_URL</code>, <code>TOKEN_SECRET</code>)।</li>
+          <li><code>JwtModule</code>: JWT verify करने के लिए।</li>
+          <li><code>StudentUseCasesModule</code>: Student department।</li>
+          <li><code>controllers: [StudentController]</code>: waiter यहाँ register होता है।</li>
+          <li><code>providers: [...GLOBAL_HTTP_PROVIDERS]</code>: ValidationPipe और ExceptionFilter <b>पूरे app</b> पर लगते हैं।</li>
+        </ul></dd>
+      <dt>गलती न करें</dt><dd>नया controller बनाया और यहाँ <code>controllers</code> में नहीं जोड़ा, तो route <b>404</b> देगा, क्योंकि Nest को पता ही नहीं चलेगा कि वह controller है।</dd>
+    </dl>
+<div class="file">src/app.module.ts</div>
+<pre><code class="ts">@Module({
+  imports: [ConfigModule.forRoot({...}), AppConfigModule, JwtModule.register({ global: true }), StudentUseCasesModule],
+  controllers: [AppController, StudentController],
+  providers: [AppService, ...GLOBAL_HTTP_PROVIDERS],
+})
+export class AppModule {}</code></pre>
+  </div>
+
+  <!-- controller -->
+  <div class="card filecard http">
+    <h3>🤵 controllers/student.controller.ts <span class="tag t-http">Controller</span></h3>
+    <dl class="qa">
+      <dt>क्या है?</dt><dd>Waiter। URL <code>/api/students</code> की हर request यहीं आती है।</dd>
+      <dt>इसका नियम</dt><dd>हर method सिर्फ़ <b>3 काम</b> करता है: (1) validated DTO लेना, (2) <b>एक</b> use-case method call करना, (3) result को <code>HttpResponse.ok()</code> में लपेटना। इसमें <b>कोई if-else business logic नहीं</b> होता।</dd>
+      <dt>क्यों?</dt><dd>Controller HTTP की भाषा जानता है (Body, Param, Query, status code)। Business नियम यहाँ लिखे, तो कल cron job या message queue से वही काम करना हो तो code दोबारा लिखना पड़ेगा।</dd>
+      <dt>Swagger</dt><dd>evcityride की तरह हर method के ऊपर inline: <code>@ApiOperation</code> (क्या करता है), <code>@ApiParam</code> (URL का <code>:id</code>), और <code>@ApiResponse</code> (कौन-कौन से status code आ सकते हैं)। Request body का schema <b>अपने-आप</b> DTO के <code>@ApiProperty</code> से बनता है, इसलिए <code>@ApiBody</code> लिखने की ज़रूरत नहीं। Response envelope (<code>success/message/data</code>) <code>main.ts</code> में एक बार लिखा है।</dd>
+    </dl>
+<div class="file">src/controllers/student.controller.ts</div>
+<pre><code class="ts">@ApiTags("Students")                     // ← Swagger में group का नाम
+@Controller("api/students")             // ← base path
+export class StudentController {
+  constructor(private readonly studentUseCases: StudentUseCases) {} // DI से मिला
+
+  @Post()                                // ← POST /api/students
+  @ApiOperation({ summary: "Create a student" })
+  @ApiResponse({ status: 201, description: "Student created" })
+  @ApiResponse({ status: 400, description: "Validation failed" })
+  @ApiResponse({ status: 409, description: "reg_number already in use" })
+  async create(@Body() dto: CreateStudentDto) {
+    const student = await this.studentUseCases.createStudent(dto); // सिर्फ़ एक call
+    return HttpResponse.ok(student, "Student created successfully");
+  }
+
+  @Get(":id")                            // ← GET /api/students/:id
+  @ApiOperation({ summary: "Get one student" })
+  @ApiParam({ name: "id", description: "Student _id (UUID)" })
+  @ApiResponse({ status: 404, description: "Student not found" })
+  async findOne(@Param("id") id: string) { ... }
+}</code></pre>
+    <p><b>Route कैसे बनता है:</b> <code>@Controller("api/students")</code> + <code>@Get(":id")</code> = <code>GET /api/students/:id</code>। दोनों जोड़कर पूरा URL बनता है।</p>
+
+    <h4>Clean controller की पहचान: evcityride के <code>admin-user.controller.ts</code> से तुलना</h4>
+    <div class="grid g2">
+      <div class="card" style="border-color:var(--bad);margin:0">
+        <h4 style="margin-top:0;color:var(--bad)">❌ ऐसा मत लिखिए</h4>
+<pre><code class="ts">async verifyOTP(@Query("otp") otp: number, @Res() res) {
+  if (!otp) throw new BadRequestException("OTP is required"); // validation यहाँ?
+  try {
+    const r = await this.useCases.verifyAdminOTP(otp);
+    return res.status(200).json({ statusCode: 200, data: r });
+  } catch (error) {
+    return res.status(500).json({ error: error.message }); // 404 भी 500 बना, error leak
+  }
+}</code></pre>
+      </div>
+      <div class="card" style="border-color:var(--ok);margin:0">
+        <h4 style="margin-top:0;color:var(--ok)">✅ ऐसा लिखिए</h4>
+<pre><code class="ts">async verifyOTP(@Query() dto: VerifyOtpDto) {   // नियम DTO में
+  const r = await this.useCases.verifyAdminOTP(dto);
+  return HttpResponse.ok(r, "Login successful");
+}  // error? use-case फेंके, filter संभाले</code></pre>
+      </div>
+    </div>
+    <ul>
+      <li><b>Validation controller में नहीं:</b> <code>if (!email) throw ...</code> की जगह DTO पर <code>@IsNotEmpty()</code> लगाइए।</li>
+      <li><b><code>@Res()</code> और <code>try/catch</code> नहीं:</b> <code>@Res()</code> लगाते ही Nest का अपना response system बंद हो जाता है, और हर method को खुद status और JSON बनाना पड़ता है।</li>
+      <li><b><code>error.message</code> client को नहीं:</b> उसमें DB या अंदर की जानकारी हो सकती है। <code>GlobalExceptionFilter</code> यह छुपा लेता है।</li>
+    </ul>
+  </div>
+
+  <!-- DTO -->
+  <div class="card filecard core">
+    <h3>📝 core/dtos/student.dto.ts <span class="tag t-core">DTO (Data Transfer Object)</span></h3>
+    <dl class="qa">
+      <dt>क्या है?</dt><dd>बाहर से आने वाले data का <b>नियम-पत्र</b>: कौन से fields आएँगे, किस type के होंगे, कितने लंबे होंगे।</dd>
+      <dt>कैसे काम करता है?</dt><dd>Decorators (<code>@IsString</code>, <code>@Min</code>, ...) नियम लिखते हैं, और global <code>ValidationPipe</code> controller तक पहुँचने से <b>पहले</b> उन्हें लागू करता है।</dd>
+      <dt>Update DTO</dt><dd><code>UpdateStudentDto extends PartialType(CreateStudentDto)</code> में सारे नियम वही रहते हैं, बस हर field optional हो जाता है। Code दोबारा नहीं लिखना पड़ता।</dd>
+    </dl>
+<div class="file">src/core/dtos/student.dto.ts</div>
+<pre><code class="ts">export class CreateStudentDto {
+  @Transform(trim) @IsString() @IsNotEmpty() @MaxLength(100)
+  name: string;                // "  Rohit  " → "Rohit"
+
+  @IsInt() @Min(10000000) @Max(99999999)
+  reg_number: number;          // ठीक 8 अंक
+
+  @Transform(trim) @IsPastDateDdMmYyyy()
+  dob: string;                 // "15-08-2005", भविष्य की तारीख नहीं
+}
+export class UpdateStudentDto extends PartialType(CreateStudentDto) {}</code></pre>
+    <p>DTO इतना ज़रूरी है कि इस पर <a href="#dto">पूरा section 10</a> है।</p>
+  </div>
+
+  <!-- http.providers -->
+  <div class="card filecard http">
+    <h3>💂 controllers/common/http.providers.ts <span class="tag t-http">Global Pipe + Filter</span></h3>
+    <dl class="qa">
+      <dt>क्या है?</dt><dd>दो global चीज़ें जो <b>हर</b> request पर अपने-आप लगती हैं।</dd>
+      <dt>ValidationPipe</dt><dd>
+        <ul style="margin:0">
+          <li><code>whitelist: true</code>: DTO में जो field नहीं है, उसे हटा देता है।</li>
+          <li><code>forbidNonWhitelisted: true</code>: ऐसा field भेजा गया तो पूरी request reject करके 400 देता है।</li>
+          <li><code>transform: true</code>: plain JSON को असली <code>CreateStudentDto</code> object बना देता है, defaults और <code>@Transform</code> लागू करके।</li>
+        </ul></dd>
+      <dt>APP_FILTER</dt><dd><code>GlobalExceptionFilter</code> को पूरे app का complaint desk बनाता है।</dd>
+    </dl>
+<pre><code class="ts">export const GLOBAL_HTTP_PROVIDERS: Provider[] = [
+  { provide: APP_PIPE, useValue: new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }) },
+  { provide: APP_FILTER, useClass: GlobalExceptionFilter },
+];</code></pre>
+  </div>
+
+  <!-- use case -->
+  <div class="card filecard app">
+    <h3>👨‍🍳 use-cases/student/student.use-case.ts <span class="tag t-app">Use-case / Application layer</span></h3>
+    <dl class="qa">
+      <dt>क्या है?</dt><dd>Head chef। Student के <b>सारे business नियम</b> यहीं लिखे हैं।</dd>
+      <dt>इसे क्या पता है?</dt><dd>सिर्फ़ <code>core</code>: Entity, DTO, <code>IDataServices</code> (contract), और Errors।</dd>
+      <dt>इसे क्या नहीं पता?</dt><dd>Request कहाँ से आई (HTTP या कुछ और), database कौन सा है, या कौन सा status code जाएगा।</dd>
+      <dt>Error कैसे?</dt><dd>यह <code>HttpException</code> नहीं फेंकता, बल्कि <code>ConflictError</code> या <code>NotFoundError</code> (business errors) फेंकता है। इन्हें 409/404 में बदलने का काम filter करता है।</dd>
+    </dl>
+<div class="file">src/use-cases/student/student.use-case.ts</div>
+<pre><code class="ts">@Injectable()
+export class StudentUseCases {
+  constructor(private readonly dataServices: IDataServices) {} // contract, Postgres नहीं
+
+  async createStudent(dto: CreateStudentDto): Promise&lt;Student&gt; {
+    await this.assertRegNumberIsFree(dto.reg_number);    // 1. नियम जाँचो
+    const student = this.toNewStudent(dto);              // 2. DTO → Entity
+    return this.dataServices.students.create(student);   // 3. save करो
+  }
+
+  private async assertRegNumberIsFree(regNumber: number) {
+    const existing = await this.dataServices.students.findOne({ reg_number: regNumber });
+    if (existing) throw new ConflictError(`Registration number ${regNumber} is already in use`);
+  }
+}</code></pre>
+  </div>
+
+  <!-- mapping -->
+  <div class="card filecard app">
+    <h3>🔪 DTO → Entity mapping (उसी use-case file में) <span class="tag t-app">Private methods</span></h3>
+    <dl class="qa">
+      <dt>क्या है?</dt><dd><code>student.use-case.ts</code> के नीचे दो <code>private</code> methods: <code>toNewStudent()</code> और <code>toStudentChanges()</code>। ये DTO (API की shape) को Entity (business की shape) में बदलते हैं।</dd>
+      <dt>उदाहरण</dt><dd>API में <code>dob</code> string <code>"15-08-2005"</code> आती है, पर Entity में असली <code>Date</code> चाहिए। यह conversion यहीं होता है।</dd>
+      <dt>अलग factory file क्यों नहीं?</dt><dd>evcityride_backend की तरह हर feature का <code>use-cases/&lt;feature&gt;/</code> folder सिर्फ़ <b>2 files</b> रखता है: <code>*.use-case.ts</code> और <code>*-use-cases.module.ts</code>। Mapping छोटी है, इसलिए उसी file में <code>private</code> रखी गई है। <code>private</code> होने से controller या कोई दूसरी class इसे call नहीं कर सकती।</dd>
+      <dt>Update में ख़ास</dt><dd><code>toStudentChanges()</code> सिर्फ़ <b>भेजे गए</b> fields copy करता है (<code>!== undefined</code>), ताकि जो field नहीं भेजा गया वह गलती से खाली न हो जाए।</dd>
+    </dl>
+<pre><code class="ts">private toNewStudent(dto: CreateStudentDto): Student {
+  const student = new Student();
+  student.name = dto.name;
+  student.reg_number = dto.reg_number;
+  student.dob = parseDdMmYyyy(dto.dob);   // "15-08-2005" → Date
+  return student;
+}</code></pre>
+    <div class="note info"><b>evcityride से एक छोटा फ़र्क</b>evcityride में अक्सर <code>this.dataServices.banners.create({ ...payload })</code> लिखा है, यानी DTO सीधे DB को चला जाता है। Banner के लिए यह ठीक है, क्योंकि वहाँ fields को बदलना नहीं पड़ता। Student में <code>dob</code> को string से <code>Date</code> बनाना पड़ता है, इसलिए यहाँ एक छोटा mapping step है। फ़ाइलों का structure दोनों में एक जैसा है।</div>
+  </div>
+
+  <!-- use-case module -->
+  <div class="card filecard app">
+    <h3>🏢 use-cases/student/student-use-cases.module.ts <span class="tag t-app">Feature module</span></h3>
+    <dl class="qa">
+      <dt>क्या है?</dt><dd>Student department की registration।</dd>
+      <dt>ध्यान दें</dt><dd>यह <code>DataServicesModule</code> import करता है, <b>सीधे Postgres module नहीं</b>। इसलिए यह module database-agnostic रहता है।</dd>
+      <dt>exports</dt><dd>सिर्फ़ <code>StudentUseCases</code> export होता है, क्योंकि controller (जो <code>AppModule</code> में है) को बस यही चाहिए।</dd>
+    </dl>
+<pre><code class="ts">@Module({
+  imports: [DataServicesModule],   // IDataServices यहाँ से आता है
+  providers: [StudentUseCases],    // इस department का staff
+  exports: [StudentUseCases],      // दूसरों को उधार
+})
+export class StudentUseCasesModule {}</code></pre>
+  </div>
+
+  <!-- entity -->
+  <div class="card filecard core">
+    <h3>🧱 core/entities/student.entity.ts <span class="tag t-core">Entity</span></h3>
+    <dl class="qa">
+      <dt>क्या है?</dt><dd>Business की नज़र में "Student" क्या है। <b>Plain TypeScript class</b> है, जिसमें कोई decorator नहीं, TypeORM नहीं और NestJS नहीं।</dd>
+      <dt>क्यों plain?</dt><dd>ताकि business की परिभाषा किसी library पर निर्भर न रहे। Library बदल जाए तब भी Entity वैसी ही रहती है।</dd>
+    </dl>
+<pre><code class="ts">export class Student {
+  _id?: string;
+  name: string;
+  reg_number: number;
+  dob: Date;            // ← असली Date, string नहीं
+  created_at?: Date;
+  updated_at?: Date;
+}</code></pre>
+  </div>
+
+  <!-- abstracts -->
+  <div class="card filecard core">
+    <h3>📋 core/abstracts/: IDataServices और IGenericRepository <span class="tag t-core">Contract (Port)</span></h3>
+    <dl class="qa">
+      <dt>IGenericRepository&lt;T&gt;</dt><dd>हर database को जो methods देने ही होंगे उनकी सूची: <code>get</code>, <code>create</code>, <code>update</code>, <code>delete</code>, <code>findOne</code>, <code>count</code>, <code>findWithPagination</code>, ...। <code>&lt;T&gt;</code> का मतलब है "किसी भी entity के लिए", यानी एक ही contract Student, Teacher, Course सबके काम आता है। इसीलिए नाम <b>Generic</b> है।</dd>
+      <dt>IDataServices</dt><dd>सारे repositories का <b>एक दरवाज़ा</b>: <code>dataServices.students</code>, और कल <code>dataServices.teachers</code>। Use-case बस यही एक चीज़ inject करता है।</dd>
+      <dt>interface क्यों नहीं, abstract class क्यों?</dt><dd>TypeScript का <code>interface</code> compile होने के बाद <b>गायब</b> हो जाता है, इसलिए runtime पर Nest उसे पहचान नहीं सकता। <code>abstract class</code> runtime पर भी रहती है, इसलिए Nest उसे DI का <b>token</b> (चाबी) बना सकता है: <code>provide: IDataServices</code>।</dd>
+    </dl>
+<pre><code class="ts">export abstract class IDataServices {
+  abstract readonly students: IGenericRepository&lt;Student&gt;;
+}
+
+export abstract class IGenericRepository&lt;T&gt; {
+  abstract get(id: string): Promise&lt;T | null&gt;;
+  abstract create(item: T, session?: any): Promise&lt;T&gt;;
+  abstract findOne(filter: any, session?: any): Promise&lt;T | null&gt;;
+  // ... बाकी methods
+}</code></pre>
+  </div>
+
+  <!-- errors -->
+  <div class="card filecard core">
+    <h3>⚠️ core/errors/domain.error.ts <span class="tag t-core">Domain errors</span></h3>
+    <p>Use-case <b>business भाषा</b> में बताता है कि क्या गलत हुआ ("नहीं मिला", "पहले से है")। HTTP status code तय करना controller layer का काम है।</p>
+<pre><code class="ts">export abstract class DomainError extends Error { ... }
+export class NotFoundError extends DomainError { ... }   // → filter इसे 404 बनाएगा
+export class ConflictError extends DomainError { ... }   // → filter इसे 409 बनाएगा</code></pre>
+  </div>
+
+  <!-- generic repo impl -->
+  <div class="card filecard infra">
+    <h3>📦 frameworks/postgres/postgres-generic-repository.ts <span class="tag t-infra">Adapter (असली DB code)</span></h3>
+    <dl class="qa">
+      <dt>क्या है?</dt><dd><code>IGenericRepository</code> contract का <b>Postgres वाला implementation</b>। Contract में लिखे हर method का असली code यहाँ है, जो TypeORM के ज़रिए SQL चलाता है।</dd>
+      <dt>Translations</dt><dd>
+        <ul style="margin:0">
+          <li>Sort <code>{ created_at: -1 }</code> को TypeORM के <code>{ created_at: "DESC" }</code> में बदलता है।</li>
+          <li>गलत UUID आए तो <code>null</code> लौटाता है। नहीं तो Postgres error फेंकता और client को 500 मिलता। अब use-case उसे 404 बना देता है।</li>
+          <li>Postgres का UNIQUE violation (error code <code>23505</code>) आए तो उसे core के <code>ConflictError</code> में बदलता है, जिससे client को 500 की जगह 409 मिलता है। Database की भाषा (<code>QueryFailedError</code>) यहीं रुक जाती है और ऊपर सिर्फ़ business error जाता है।</li>
+          <li><code>session</code> = TypeORM का <code>EntityManager</code>, जो transaction के लिए है।</li>
+        </ul></dd>
+      <dt>Mongo वाले methods?</dt><dd><code>aggregate()</code> और <code>buildLookupStage()</code> जैसे Mongo-only methods contract से हटा दिए गए हैं। Joins या reports चाहिए तो किसी entity-specific repository में QueryBuilder वाला method बनाइए।</dd>
+    </dl>
+<pre><code class="ts">export class PostgresGenericRepository&lt;T&gt; implements IGenericRepository&lt;T&gt; {
+  create(item: T, session?: EntityManager): Promise&lt;T&gt; {
+    const repo = this.repo(session);
+    return this.translateErrors(repo.save(repo.create(item))); // → INSERT INTO students ...
+  }
+  private async translateErrors&lt;R&gt;(work: Promise&lt;R&gt;) {
+    try { return await work; }
+    catch (error) {
+      if (error instanceof QueryFailedError &amp;&amp; error.driverError?.code === "23505")
+        throw new ConflictError("A record with the same unique value already exists");
+      throw error;
+    }
+  }
+  async get(id: string) {
+    if (!isUUID(id)) return null;             // 500 से बचाव
+    return this._repository.findOne({ where: this.byId(id) });
+  }
+}</code></pre>
+  </div>
+
+  <!-- data services impl -->
+  <div class="card filecard infra">
+    <h3>🗄️ frameworks/postgres/postgres-data-services.service.ts <span class="tag t-infra">IDataServices का implementation</span></h3>
+    <p>TypeORM का <code>Repository&lt;StudentModel&gt;</code> (table वाली class, core entity नहीं) inject करता है और उसे <code>PostgresGenericRepository</code> में लपेटकर <code>this.students</code> पर रख देता है। <code>onApplicationBootstrap()</code> Nest का एक lifecycle hook है जो सारे modules तैयार होने के बाद चलता है।</p>
+<pre><code class="ts">@Injectable()
+export class PostgresDataServices implements IDataServices, OnApplicationBootstrap {
+  students: IGenericRepository&lt;Student&gt;;
+  constructor(@InjectRepository(StudentModel) private StudentRepository: Repository&lt;StudentModel&gt;) {}
+  onApplicationBootstrap() {
+    this.students = new PostgresGenericRepository&lt;StudentModel&gt;(this.StudentRepository);
+  }
+}</code></pre>
+  </div>
+
+  <!-- pg module -->
+  <div class="card filecard infra">
+    <h3>🔌 frameworks/postgres/postgres-data-service.module.ts <span class="tag t-infra">DB connection + binding</span></h3>
+    <dl class="qa">
+      <dt>क्या है?</dt><dd>पूरे आर्किटेक्चर का <b>सबसे ज़रूरी जोड़</b>। यहाँ Nest को बताया जाता है: <i>"जब भी कोई <code>IDataServices</code> माँगे, उसे <code>PostgresDataServices</code> दे देना।"</i></dd>
+      <dt>Dependency Inversion</dt><dd>Use-case abstract चीज़ माँगता है और यहाँ उसे concrete चीज़ से जोड़ा जाता है। इसी को Dependency Inversion Principle (SOLID का "D") कहते हैं।</dd>
+      <dt>synchronize: false</dt><dd>App कभी खुद table नहीं बदलेगा। Table <code>migrations/*.sql</code> से हाथ से बनाई जाती है, जो production में safe है।</dd>
+    </dl>
+<pre><code class="ts">@Module({
+  imports: [
+    TypeOrmModule.forFeature([Student]),
+    TypeOrmModule.forRootAsync({ useFactory: (config) =&gt; ({ type: "postgres", url: config.DATABASE_URL, synchronize: false }) }),
+  ],
+  providers: [{ provide: IDataServices, useClass: PostgresDataServices }], // ← यही जादू
+  exports: [IDataServices],
+})
+export class PostgresDataServiceModule {}</code></pre>
+  </div>
+
+  <!-- model -->
+  <div class="card filecard infra">
+    <h3>🏭 frameworks/postgres/model/student.ts <span class="tag t-infra">Model (DB mapping)</span></h3>
+    <dl class="qa">
+      <dt>क्या है?</dt><dd>Postgres की table <code>students</code> कैसी दिखती है: columns, types, unique और check constraints। सिर्फ़ यही file tables और TypeORM decorators के बारे में जानती है।</dd>
+      <dt>Entity से फ़र्क</dt><dd>दोनों का नाम <code>Student</code> है, पर ये <b>अलग चीज़ें</b> हैं। Entity business है (कोई decorator नहीं), Model database है (<code>@Column</code>, <code>@Entity</code>)।</dd>
+      <dt>ध्यान दें</dt><dd>Property का नाम <code>_id</code> है पर column का नाम <code>id</code>, ताकि API response Mongo version जैसा ही रहे। इस class में कोई बदलाव करें तो migration SQL भी साथ में बदलें।</dd>
+    </dl>
+<pre><code class="ts">@Entity({ name: "students" })
+@Unique("uq_students_reg_number", ["reg_number"])
+@Check("ck_students_reg_number_8_digits", `"reg_number" BETWEEN 10000000 AND 99999999`)
+export class Student {
+  @PrimaryGeneratedColumn("uuid", { name: "id" }) _id: string;
+  @Column({ type: "varchar", length: 100, transformer: trim }) name: string;
+  @Column({ type: "integer" }) reg_number: number;
+  @Column({ type: "timestamptz" }) dob: Date;
+  @CreateDateColumn({ name: "created_at", type: "timestamptz" }) created_at: Date;
+}</code></pre>
+  </div>
+
+  <!-- data services module -->
+  <div class="card filecard comp">
+    <h3>🔀 services/data-services/data-services.module.ts <span class="tag t-comp">DB चुनने का switch</span></h3>
+    <p>यह module तय करता है कि पूरा app कौन सा database इस्तेमाल करेगा। Use-case modules <b>इसे</b> import करते हैं, frameworks को सीधे नहीं। Postgres से MongoDB पर जाना हो तो सिर्फ़ <b>यह एक import</b> बदलेगा।</p>
+<pre><code class="ts">@Module({
+  imports: [PostgresDataServiceModule],   // कल: MongoDataServiceModule
+  exports: [PostgresDataServiceModule],
+})
+export class DataServicesModule {}</code></pre>
+  </div>
+
+  <!-- filter -->
+  <div class="card filecard http">
+    <h3>☎️ controllers/common/global-exception.filter.ts <span class="tag t-http">Exception Filter</span></h3>
+    <dl class="qa">
+      <dt>क्या है?</dt><dd>App में कहीं भी error फेंका जाए, वह आख़िर में यहीं पकड़ा जाता है।</dd>
+      <dt>क्या करता है?</dt><dd>
+        <ul style="margin:0">
+          <li><code>NotFoundError</code> को 404 और <code>ConflictError</code> को 409 में बदलता है।</li>
+          <li>ValidationPipe के error को 400 बनाता है, साथ में <code>errors: [...]</code> list।</li>
+          <li>कोई अनजाना error आए तो 500 <code>"Internal server error"</code> भेजता है। असली details सिर्फ़ log में जाती हैं, client को नहीं (security)।</li>
+        </ul></dd>
+    </dl>
+<pre><code class="json">{ "success": false, "statusCode": 409, "message": "Registration number 12205416 is already in use",
+  "path": "/api/students", "timestamp": "2026-11-16T10:00:00.000Z" }</code></pre>
+  </div>
+
+  <!-- http-response -->
+  <div class="card filecard http">
+    <h3>📮 controllers/common/http-response.ts <span class="tag t-http">Success envelope</span></h3>
+    <p>हर सफल response एक ही shape में जाता है: <code>{ success: true, message, data }</code>, और list के लिए साथ में <code>meta</code> (page, limit, total, totalPages)। Frontend developer को हर API के लिए अलग parsing नहीं लिखनी पड़ती।</p>
+  </div>
+
+  <!-- auth guard -->
+  <div class="card filecard http">
+    <h3>🔐 controllers/common/auth.guard.ts <span class="tag t-http">Guard</span></h3>
+    <p>Guard तय करता है कि request आगे जाएगी या नहीं। यह <code>Authorization: Bearer &lt;token&gt;</code> पढ़कर JWT verify करता है, और token गलत हो तो 401 देता है। अभी student routes पर लगा नहीं है। ज़रूरत हो तो controller पर <code>@UseGuards(AuthGuard)</code> लगा दीजिए।</p>
+  </div>
+
+  <!-- config -->
+  <div class="card filecard comp">
+    <h3>⚙️ services/config/app-config*.ts <span class="tag t-comp">Typed config</span></h3>
+    <p><code>.env</code> से <code>DATABASE_URL</code> और <code>TOKEN_SECRET</code> पढ़कर एक typed object (<code>APP_CONFIG</code>) बनाता है। कोई ज़रूरी value नहीं मिली तो <b>app start ही नहीं होगा</b>। यह <b>fail fast</b> है: बीच request में crash होने से बेहतर है कि शुरुआत में ही गलती पता चल जाए।</p>
+  </div>
+</section>
+
+<!-- ============================ 6 DI WIRING ============================ -->
+<section id="di">
+  <h2><span class="num">06</span>Module और DI की wiring: कौन किसे कैसे मिलता है</h2>
+  <p class="sub">सवाल: <code>StudentController</code> को <code>StudentUseCases</code> कहाँ से मिला? और <code>StudentUseCases</code> को <code>IDataServices</code> की जगह <code>PostgresDataServices</code> कैसे मिला?</p>
+
+  <div class="diagram min640">
+  <svg viewBox="0 0 760 600" role="img" aria-label="Module का पेड़: AppModule से PostgresDataServiceModule तक, और provider कैसे inject होते हैं">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+      <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker>
+    </defs>
+
+    <!-- AppModule -->
+    <rect x="200" y="14" width="360" height="86" rx="12" style="fill:var(--comp-bg);stroke:var(--comp);stroke-width:1.5"/>
+    <text x="380" y="40" text-anchor="middle" font-size="16" font-weight="700" style="fill:var(--comp)">AppModule</text>
+    <text x="380" y="62" text-anchor="middle" font-size="12.5" class="mono">controllers: [StudentController]</text>
+    <text x="380" y="82" text-anchor="middle" font-size="12.5" class="mono">imports: [StudentUseCasesModule, ...]</text>
+
+    <line x1="380" y1="100" x2="380" y2="140" stroke-width="1.8" class="line" marker-end="url(#arr)"/>
+    <text x="390" y="125" font-size="12" class="muted">imports</text>
+
+    <!-- StudentUseCasesModule -->
+    <rect x="200" y="142" width="360" height="106" rx="12" style="fill:var(--app-bg);stroke:var(--app);stroke-width:1.5"/>
+    <text x="380" y="168" text-anchor="middle" font-size="16" font-weight="700" style="fill:var(--app)">StudentUseCasesModule</text>
+    <text x="380" y="190" text-anchor="middle" font-size="12.5" class="mono">providers: [StudentUseCases]</text>
+    <text x="380" y="210" text-anchor="middle" font-size="12.5" class="mono">exports: [StudentUseCases]</text>
+    <text x="380" y="230" text-anchor="middle" font-size="12.5" class="mono">imports: [DataServicesModule]</text>
+
+    <line x1="380" y1="248" x2="380" y2="288" stroke-width="1.8" class="line" marker-end="url(#arr)"/>
+    <text x="390" y="273" font-size="12" class="muted">imports</text>
+
+    <!-- DataServicesModule -->
+    <rect x="200" y="290" width="360" height="66" rx="12" style="fill:var(--comp-bg);stroke:var(--comp);stroke-width:1.5"/>
+    <text x="380" y="316" text-anchor="middle" font-size="16" font-weight="700" style="fill:var(--comp)">DataServicesModule</text>
+    <text x="380" y="338" text-anchor="middle" font-size="12.5" class="mono">imports + exports: [PostgresDataServiceModule]</text>
+
+    <line x1="380" y1="356" x2="380" y2="396" stroke-width="1.8" class="line" marker-end="url(#arr)"/>
+    <text x="390" y="381" font-size="12" class="muted">imports</text>
+
+    <!-- PostgresDataServiceModule -->
+    <rect x="200" y="398" width="360" height="106" rx="12" style="fill:var(--infra-bg);stroke:var(--infra);stroke-width:1.5"/>
+    <text x="380" y="424" text-anchor="middle" font-size="16" font-weight="700" style="fill:var(--infra)">PostgresDataServiceModule</text>
+    <text x="380" y="446" text-anchor="middle" font-size="12.5" class="mono">TypeOrmModule (DB connection)</text>
+    <text x="380" y="468" text-anchor="middle" font-size="12.5" class="mono">provide: IDataServices</text>
+    <text x="380" y="488" text-anchor="middle" font-size="12.5" class="mono">useClass: PostgresDataServices</text>
+
+    <!-- PostgreSQL -->
+    <rect x="290" y="536" width="180" height="48" rx="24" style="fill:var(--surface-2);stroke:var(--border);stroke-width:1.5"/>
+    <text x="380" y="566" text-anchor="middle" font-size="15" font-weight="700">🐘 PostgreSQL</text>
+    <line x1="380" y1="504" x2="380" y2="534" stroke-width="1.8" class="line" marker-end="url(#arr)"/>
+
+    <!-- injection arrows (left) -->
+    <path d="M200,470 C90,470 90,200 198,200" stroke-width="2.2" style="stroke:var(--accent);fill:none" stroke-dasharray="6 5" marker-end="url(#arrA)"/>
+    <text x="20" y="320" font-size="12.5" style="fill:var(--accent)" font-weight="600">PostgresDataServices</text>
+    <text x="20" y="338" font-size="12.5" style="fill:var(--accent)">inject होता है</text>
+    <text x="20" y="356" font-size="12.5" style="fill:var(--accent)">StudentUseCases में</text>
+
+    <!-- injection arrow (right) -->
+    <path d="M560,190 C680,190 680,62 562,62" stroke-width="2.2" style="stroke:var(--accent);fill:none" stroke-dasharray="6 5" marker-end="url(#arrA)"/>
+    <text x="606" y="110" font-size="12.5" style="fill:var(--accent)" font-weight="600">StudentUseCases</text>
+    <text x="606" y="128" font-size="12.5" style="fill:var(--accent)">inject होता है</text>
+    <text x="606" y="146" font-size="12.5" style="fill:var(--accent)">StudentController में</text>
+  </svg>
+  <div class="caption">ठोस तीर = <code>imports</code>। नारंगी dashed तीर = Nest का DI किसे किसके constructor में डालता है।</div>
+  </div>
+
+  <h3>App start होते वक्त Nest क्या करता है (क्रम से)</h3>
+  <ol>
+    <li><code>AppModule</code> पढ़ता है, फिर उसके <code>imports</code> नीचे तक (DFS की तरह) पढ़ता है।</li>
+    <li>सबसे नीचे Postgres connection बनाता है, फिर <code>PostgresDataServices</code> बनाता है और उसे <code>IDataServices</code> नाम की चाबी पर रख देता है।</li>
+    <li><code>StudentUseCases</code> बनाने चलता है। Constructor देखता है कि उसे <code>IDataServices</code> चाहिए, तो उस चाबी पर रखा तैयार <code>PostgresDataServices</code> object डाल देता है।</li>
+    <li><code>StudentController</code> बनाता है और उसमें <code>StudentUseCases</code> डालता है।</li>
+    <li>Routes register करता है: <code>POST /api/students</code> → <code>StudentController.create</code>।</li>
+  </ol>
+  <div class="note bad"><b>सबसे आम error</b><code>Nest can't resolve dependencies of the StudentUseCases (?)</code>। यहाँ <code>?</code> वाली जगह (constructor का पहला argument, यानी <code>IDataServices</code>) Nest को नहीं मिली। इसका मतलब है कि module में ज़रूरी चीज़ import नहीं की गई, या provider export नहीं हुआ। जिस module में यह class है, उसके <code>imports</code> और <code>providers</code> जाँचिए।</div>
+</section>
+
+<!-- ============================ 7 EXPRESS ============================ -->
+<section id="express">
+  <h2><span class="num">07</span>Express बनाम Nest: फ़र्क क्या है और Nest क्यों?</h2>
+  <p class="sub">पहली बात: Nest <b>Express के ऊपर ही चलता है</b>। <code>package.json</code> में <code>@nestjs/platform-express</code> है। Nest कोई नया server नहीं है, यह Express पर <b>एक तय ढाँचा (structure)</b> देता है।</p>
+
+  <h3>एक ही API, दो तरीके</h3>
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-tab="ex1" type="button">Express (आम तरीका)</button>
+    <button class="tab" data-tab="ex2" type="button">Nest (इस project में)</button>
+  </div>
+  <div class="tabpane on" id="ex1">
+<pre><code class="ts">// app.js — सब कुछ एक ही जगह
+const express = require("express");
+const { Pool } = require("pg");
+const app = express();
+app.use(express.json());
+const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+
+app.post("/api/students", async (req, res) =&gt; {
+  const { name, reg_number, dob } = req.body;            // req.body में कुछ भी आ सकता है
+  if (!name || typeof name !== "string")                 // हर नियम हाथ से
+    return res.status(400).json({ error: "name required" });
+  if (!Number.isInteger(reg_number) || reg_number &lt; 10000000)
+    return res.status(400).json({ msg: "bad reg" });     // हर dev का अलग format 😬
+  // ... dob का parsing भी यहीं
+
+  const exists = await pool.query("SELECT 1 FROM students WHERE reg_number=$1", [reg_number]);
+  if (exists.rowCount) return res.status(409).send("duplicate");
+
+  const r = await pool.query(
+    "INSERT INTO students(name, reg_number, dob) VALUES($1,$2,$3) RETURNING *",
+    [name, reg_number, dob]);
+  res.status(201).json(r.rows[0]);
+});
+app.listen(3000);</code></pre>
+  </div>
+  <div class="tabpane" id="ex2">
+<pre><code class="ts">// controller — सिर्फ़ HTTP
+@Post()
+async create(@Body() dto: CreateStudentDto) {               // validation पहले ही हो चुकी
+  const student = await this.studentUseCases.createStudent(dto);
+  return HttpResponse.ok(student, "Student created successfully");
+}
+
+// use-case — सिर्फ़ business नियम
+async createStudent(dto: CreateStudentDto) {
+  await this.assertRegNumberIsFree(dto.reg_number);         // ConflictError → 409 (filter)
+  const student = this.toNewStudent(dto);                   // DTO → Entity (private method)
+  return this.dataServices.students.create(student);        // कौन सा DB? पता नहीं, ज़रूरत भी नहीं
+}
+
+// DTO — नियम decorators में, एक बार
+// Repository — SQL एक जगह, सब entities के लिए एक generic code</code></pre>
+  </div>
+
+  <div class="tbl-wrap"><table>
+    <tr><th>बात</th><th>Express</th><th>NestJS</th></tr>
+    <tr><td>Structure</td><td>कोई तय ढाँचा नहीं, हर team अपने तरीके से बनाती है</td><td>Module / Controller / Provider का तय ढाँचा, नया developer जल्दी समझ जाता है</td></tr>
+    <tr><td>Validation</td><td>हाथ से <code>if</code> लिखना, या Joi/express-validator जोड़ना</td><td>DTO + <code>ValidationPipe</code>, एक बार लिखो और हर जगह लागू</td></tr>
+    <tr><td>Dependency</td><td><code>require</code> और <code>new</code> से, जिससे सब आपस में चिपक जाता है</td><td>DI container, आप सिर्फ़ constructor में माँगते हैं</td></tr>
+    <tr><td>Error format</td><td>हर route का अपना <code>res.status().json()</code></td><td>एक <code>GlobalExceptionFilter</code>, हर error एक ही shape में</td></tr>
+    <tr><td>Testing</td><td>DB mock करना मुश्किल</td><td>Test में <code>IDataServices</code> की जगह fake provider दे दो</td></tr>
+    <tr><td>TypeScript</td><td>Optional, बाद में जोड़ना पड़ता है</td><td>शुरू से TypeScript-first</td></tr>
+    <tr><td>Swagger docs</td><td>अलग से YAML लिखो</td><td>DTO और decorators से अपने-आप बनती हैं (<code>/api</code>)</td></tr>
+    <tr><td>Database बदलना</td><td>हर route का SQL बदलना पड़ता है</td><td>सिर्फ़ <code>DataServicesModule</code> का एक import बदलता है</td></tr>
+    <tr><td>छोटा project</td><td>✅ जल्दी बनता है, कम code</td><td>थोड़ा ज़्यादा boilerplate</td></tr>
+    <tr><td>बड़ा project / team</td><td>❌ जल्दी "spaghetti" बन जाता है</td><td>✅ यहीं Nest चमकता है</td></tr>
+  </table></div>
+
+  <div class="note info"><b>Nest के बुनियादी हिस्से Express से कैसे मिलते हैं</b>
+    Express <b>middleware</b> जैसी चीज़ें Nest में अलग-अलग नाम से आती हैं: <b>Guard</b> (अंदर आने देना है या नहीं), <b>Pipe</b> (data जाँचना और बदलना), <b>Interceptor</b> (response पहले/बाद में बदलना), और <b>Exception Filter</b> (error संभालना)। हर एक का काम अलग और तय है।</div>
+
+  <h3>Nest में एक request किन-किन चीज़ों से गुज़रती है (lifecycle)</h3>
+  <div class="chain">
+    <div class="box comp"><h5>Middleware</h5><p>Express जैसा (cors, ...)</p></div><div class="arr">→</div>
+    <div class="box http"><h5>Guard</h5><p>AuthGuard: JWT है?</p></div><div class="arr">→</div>
+    <div class="box http"><h5>Pipe</h5><p>ValidationPipe: DTO सही है?</p></div><div class="arr">→</div>
+    <div class="box app"><h5>Controller → Use-case</h5><p>असली काम</p></div><div class="arr">→</div>
+    <div class="box infra"><h5>Filter</h5><p>Error आया तो यहाँ</p></div>
+  </div>
+</section>
+
+<!-- ============================ 8 JOURNEY ============================ -->
+<section id="journey">
+  <h2><span class="num">08</span>POST /api/students का पूरा सफ़र</h2>
+  <p class="sub">बाईं तरफ़ किसी भी box पर click कीजिए, या "आगे" दबाकर एक-एक step देखिए।</p>
+
+  <div class="journey">
+    <div class="flow" id="flow">
+      <div class="fnode" data-i="0"><div class="fn-t">🧑 Client request भेजता है</div><div class="fn-f">Postman / Frontend</div></div>
+      <div class="fnode" data-i="1"><div class="fn-t">🚪 Nest app (Express के ऊपर) request लेता है</div><div class="fn-f">main.ts → app.listen(3005)</div></div>
+      <div class="fnode" data-i="2"><div class="fn-t">🧭 Router route match करता है</div><div class="fn-f">@Controller("api/students") + @Post()</div></div>
+      <div class="fnode" data-i="3"><div class="fn-t">💂 ValidationPipe DTO जाँचता है <span class="tag t-http">HTTP</span></div><div class="fn-f">controllers/common/http.providers.ts · core/dtos/student.dto.ts</div></div>
+      <div class="fnode" data-i="4"><div class="fn-t">🤵 StudentController.create(dto) <span class="tag t-http">HTTP</span></div><div class="fn-f">controllers/student.controller.ts</div></div>
+      <div class="fnode" data-i="5"><div class="fn-t">👨‍🍳 StudentUseCases.createStudent(dto) <span class="tag t-app">App</span></div><div class="fn-f">use-cases/student/student.use-case.ts</div></div>
+      <div class="fnode" data-i="6"><div class="fn-t">🔪 Mapping: DTO → Entity <span class="tag t-app">App</span></div><div class="fn-f">student.use-case.ts → private toNewStudent()</div></div>
+      <div class="fnode" data-i="7"><div class="fn-t">📋 dataServices.students.create() <span class="tag t-core">Contract</span></div><div class="fn-f">core/abstracts/*.ts → असल में PostgresDataServices</div></div>
+      <div class="fnode" data-i="8"><div class="fn-t">📦 PostgresGenericRepository.create() <span class="tag t-infra">Infra</span></div><div class="fn-f">frameworks/postgres/postgres-generic-repository.ts</div></div>
+      <div class="fnode" data-i="9"><div class="fn-t">🐘 TypeORM → INSERT INTO students <span class="tag t-infra">Infra</span></div><div class="fn-f">frameworks/postgres/model/student.ts · migrations/*.sql</div></div>
+      <div class="fnode" data-i="10"><div class="fn-t">📮 वापसी: HttpResponse.ok → 201 JSON</div><div class="fn-f">controllers/common/http-response.ts</div></div>
+      <div class="fnode err" data-i="11"><div class="fn-t">☎️ Error रास्ता: GlobalExceptionFilter</div><div class="fn-f">400 (validation) · 409 (duplicate) · 500 (अनजाना)</div></div>
+    </div>
+
+    <div class="step-panel" aria-live="polite">
+      <div class="step-count" id="stepCount">Step 1 / 12</div>
+      <h4 id="stepTitle"></h4>
+      <div id="stepBody"></div>
+      <div class="step-btns">
+        <button class="btn" id="prevBtn" type="button">← पीछे</button>
+        <button class="btn primary" id="nextBtn" type="button">आगे →</button>
+      </div>
+    </div>
+  </div>
+
+  <h3>एक line में पूरा सफ़र</h3>
+  <pre><code class="ts">Client → ValidationPipe(CreateStudentDto) → StudentController.create
+       → StudentUseCases.createStudent → (private) toNewStudent
+       → IDataServices.students.create  (= PostgresGenericRepository.create)
+       → TypeORM → PostgreSQL
+       ← Student ← Student ← HttpResponse.ok ← 201 JSON</code></pre>
+</section>
+
+<!-- ============================ 9 TRACKING ============================ -->
+<section id="tracking">
+  <h2><span class="num">09</span>Endpoint से code तक पहुँचना (Reverse tracking)</h2>
+  <p class="sub">मान लीजिए आपको Swagger या ticket में सिर्फ़ इतना मिला: <b><code>POST /api/students</code> · Create a student</b>। अब असली code तक कैसे पहुँचें? नीचे की technique हर Nest project में काम करती है।</p>
+
+  <div class="note"><b>याद रखने का मंत्र: C → U → D → R → M</b><b>C</b>ontroller → <b>U</b>se-case → <b>D</b>ataServices (contract) → <b>R</b>epository (implementation) → <b>M</b>odel (table)</div>
+
+  <ol class="track">
+    <li>
+      <h4>URL को दो हिस्सों में तोड़िए</h4>
+      <p><code>POST</code> = HTTP method, और <code>/api/students</code> = path। Path का पहला हिस्सा controller का होता है और बाकी हिस्सा method का।</p>
+      <div class="tbl-wrap"><table>
+        <tr><th>API</th><th>Controller decorator</th><th>Method decorator</th></tr>
+        <tr><td><code>POST /api/students</code></td><td><code>@Controller("api/students")</code></td><td><code>@Post()</code></td></tr>
+        <tr><td><code>GET /api/students/:id</code></td><td><code>@Controller("api/students")</code></td><td><code>@Get(":id")</code></td></tr>
+        <tr><td><code>PATCH /api/students/:id</code></td><td><code>@Controller("api/students")</code></td><td><code>@Patch(":id")</code></td></tr>
+      </table></div>
+    </li>
+    <li>
+      <h4>Controller ढूँढिए</h4>
+      <p>VS Code में <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> दबाइए और <code>"api/students"</code> search कीजिए (अगर path के आगे global prefix हो, तो उसके बिना वाला हिस्सा search करें)। नतीजा: <code>src/controllers/student.controller.ts</code>।</p>
+      <p>Tip: पूरा URL search करने से अक्सर कुछ नहीं मिलता, क्योंकि path दो decorators में बँटा होता है।</p>
+    </li>
+    <li>
+      <h4>Method decorator ढूँढिए</h4>
+      <p>उस class में <code>@Post()</code> ढूँढिए। उसके नीचे वाला function <code>create()</code> ही handler है। यहाँ यह भी दिखेगा कि input का DTO <code>CreateStudentDto</code> है। उस पर <kbd>Ctrl</kbd>+Click करके validation नियम देख सकते हैं।</p>
+    </li>
+    <li>
+      <h4>Use-case में जाइए</h4>
+      <p>Handler के अंदर एक ही line मिलेगी: <code>this.studentUseCases.createStudent(dto)</code>। <code>createStudent</code> पर <kbd>F12</kbd> (Go to Definition) या <kbd>Ctrl</kbd>+Click कीजिए। आप <code>use-cases/student/student.use-case.ts</code> में पहुँच जाएँगे, जहाँ business नियम हैं।</p>
+    </li>
+    <li>
+      <h4>Contract पर अटकेंगे, घबराइए नहीं ⚠️</h4>
+      <p>Use-case में <code>this.dataServices.students.create(student)</code> पर <kbd>F12</kbd> करेंगे तो आप <code>core/abstracts/generic-repository.abstract.ts</code> पहुँचेंगे, जहाँ सिर्फ़ <code>abstract create(...)</code> लिखा है और code नहीं है। <b>यह contract है, implementation नहीं।</b> Juniors अक्सर यहीं अटकते हैं।</p>
+    </li>
+    <li>
+      <h4>असली implementation ढूँढिए</h4>
+      <p>दो तरीके हैं:</p>
+      <ul>
+        <li><code>create</code> पर right-click → <b>Go to Implementations</b> (<kbd>Ctrl</kbd>+<kbd>F12</kbd>)। इससे सीधे <code>PostgresGenericRepository.create()</code> खुलेगा।</li>
+        <li>या search कीजिए <code>provide: IDataServices</code>। यह <code>postgres-data-service.module.ts</code> में मिलेगा, जहाँ <code>useClass: PostgresDataServices</code> लिखा है। वहाँ से <code>students = new PostgresGenericRepository(...)</code> दिखेगा।</li>
+      </ul>
+    </li>
+    <li>
+      <h4>Table और column देखिए</h4>
+      <p><code>frameworks/postgres/model/student.ts</code> में columns और constraints हैं, और <code>migrations/*.sql</code> में असली SQL है।</p>
+    </li>
+    <li>
+      <h4>Wiring verify कीजिए (जब कुछ काम न करे)</h4>
+      <p>Controller <code>app.module.ts</code> के <code>controllers</code> में है? Use-case उसके module के <code>providers</code> और <code>exports</code> में है? Module <code>AppModule</code> के <code>imports</code> में है?</p>
+    </li>
+  </ol>
+
+  <h3>Cheat-sheet: क्या पता करना है → कहाँ देखें</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>सवाल</th><th>कहाँ देखें</th></tr>
+    <tr><td>कौन से fields भेजने हैं, नियम क्या हैं?</td><td><code>core/dtos/student.dto.ts</code></td></tr>
+    <tr><td>400 error क्यों आ रहा है?</td><td>DTO के decorators, और <code>http.providers.ts</code> (whitelist)</td></tr>
+    <tr><td>409 / 404 कहाँ से आ रहा है?</td><td><code>student.use-case.ts</code> (<code>throw new ConflictError</code> / <code>NotFoundError</code>)</td></tr>
+    <tr><td>Error का JSON shape कहाँ बनता है?</td><td><code>controllers/common/global-exception.filter.ts</code></td></tr>
+    <tr><td>Success का JSON shape?</td><td><code>controllers/common/http-response.ts</code></td></tr>
+    <tr><td><code>dob</code> string से Date कहाँ बनता है?</td><td><code>student.use-case.ts</code> → <code>toNewStudent()</code> → <code>parseDdMmYyyy()</code></td></tr>
+    <tr><td>SQL query कहाँ चलती है?</td><td><code>frameworks/postgres/postgres-generic-repository.ts</code></td></tr>
+    <tr><td>Table structure?</td><td><code>frameworks/postgres/model/student.ts</code> + <code>migrations/</code></td></tr>
+    <tr><td>Swagger का text कहाँ है?</td><td><code>student.controller.ts</code> में हर method के ऊपर (<code>@ApiOperation</code>, <code>@ApiResponse</code>), और fields के लिए DTO का <code>@ApiProperty</code></td></tr>
+    <tr><td>DB URL / secret?</td><td><code>.env.dev</code>, <code>services/config/</code></td></tr>
+    <tr><td>सारे endpoints एक साथ?</td><td>Dev में browser पर <code>http://localhost:3005/api</code> (Swagger)</td></tr>
+  </table></div>
+
+  <div class="note ok"><b>VS Code shortcuts जो रोज़ काम आएँगे</b>
+    <kbd>Ctrl</kbd>+<kbd>P</kbd> file नाम से खोलें · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> पूरे project में search · <kbd>F12</kbd> definition · <kbd>Ctrl</kbd>+<kbd>F12</kbd> implementation · <kbd>Shift</kbd>+<kbd>F12</kbd> यह चीज़ कहाँ-कहाँ use हुई · <kbd>Alt</kbd>+<kbd>←</kbd> वापस पिछली जगह</div>
+</section>
+
+<!-- ============================ 10 DTO ============================ -->
+<section id="dto">
+  <h2><span class="num">10</span>DTO क्यों ज़रूरी है?</h2>
+  <p class="sub">DTO आपके API का <b>दरवाज़ा</b> है। दरवाज़ा नहीं होगा तो कोई भी कुछ भी अंदर ला सकता है।</p>
+
+  <h3>एक attack का उदाहरण (Mass Assignment)</h3>
+  <p>मान लीजिए कोई चालाक user यह body भेजता है:</p>
+<pre><code class="json">{
+  "name": "Rohit",
+  "reg_number": 12205416,
+  "dob": "15-08-2005",
+  "_id": "00000000-0000-0000-0000-000000000001",
+  "created_at": "2000-01-01",
+  "isAdmin": true
+}</code></pre>
+  <div class="grid g2">
+    <div class="card" style="border-color:var(--bad)">
+      <h4 style="margin-top:0;color:var(--bad)">❌ बिना DTO (Express में <code>repo.save(req.body)</code>)</h4>
+      <p>User ने <code>_id</code> खुद चुन लिया, <code>created_at</code> बदल दिया, और अगर table में <code>isAdmin</code> column होता तो वह admin भी बन जाता। यह असली security bug है जो कई बार हो चुका है।</p>
+    </div>
+    <div class="card" style="border-color:var(--ok)">
+      <h4 style="margin-top:0;color:var(--ok)">✅ इस project में</h4>
+      <p><code>forbidNonWhitelisted: true</code> की वजह से request controller तक पहुँचती ही नहीं:</p>
+<pre><code class="json">{ "success": false, "statusCode": 400,
+  "message": "Validation failed",
+  "errors": ["property _id should not exist",
+             "property created_at should not exist",
+             "property isAdmin should not exist"] }</code></pre>
+    </div>
+  </div>
+
+  <h3>DTO के 6 फ़ायदे</h3>
+  <div class="grid g3">
+    <div class="card"><h4 style="margin-top:0">🛡️ Security</h4><p>सिर्फ़ तय fields ही आ सकते हैं, बाकी सब reject हो जाते हैं।</p></div>
+    <div class="card"><h4 style="margin-top:0">✅ Validation</h4><p>गलत type, लंबाई या format वाला data controller तक पहुँचता ही नहीं, इसलिए use-case को साफ़ data मिलता है।</p></div>
+    <div class="card"><h4 style="margin-top:0">🔄 Transformation</h4><p><code>"  Rohit  "</code> → <code>"Rohit"</code>। Query में <code>?page=2</code> string आती है, जिसे <code>@Type(() =&gt; Number)</code> number बना देता है।</p></div>
+    <div class="card"><h4 style="margin-top:0">📘 Documentation</h4><p><code>@ApiProperty</code> से Swagger अपने-आप बनता है, इसलिए docs और code हमेशा साथ रहते हैं।</p></div>
+    <div class="card"><h4 style="margin-top:0">🧠 Type safety</h4><p><code>dto.reg_number</code> लिखते ही editor बताता है कि यह <code>number</code> है, जिससे typo वाली गलतियाँ कम होती हैं।</p></div>
+    <div class="card"><h4 style="margin-top:0">♻️ Reuse</h4><p><code>PartialType</code> से update DTO बिना कुछ दोबारा लिखे बन जाता है, और <code>PaginationQueryDto</code> हर list API में काम आता है।</p></div>
+  </div>
+
+  <h3>DTO, Entity, Model: तीन अलग चीज़ें, एक ही Student</h3>
+  <p><code>dob</code> field का सफ़र देखिए। हर layer की अपनी भाषा है:</p>
+  <div class="chain">
+    <div class="box http"><h5>📝 DTO (API की भाषा)</h5><p>बाहर से क्या आएगा</p><pre><code>dob: "15-08-2005"  // string</code></pre></div>
+    <div class="arr">→</div>
+    <div class="box app"><h5>🧱 Entity (business की भाषा)</h5><p>Use-case का mapping बदलता है</p><pre><code>dob: Date(2005-08-15)</code></pre></div>
+    <div class="arr">→</div>
+    <div class="box infra"><h5>🏭 Model (DB की भाषा)</h5><p>Column type</p><pre><code>dob timestamptz</code></pre></div>
+    <div class="arr">→</div>
+    <div class="box comp"><h5>📮 Response</h5><p>JSON में वापस</p><pre><code>"2005-08-15T00:00:00.000Z"</code></pre></div>
+  </div>
+  <div class="tbl-wrap"><table>
+    <tr><th></th><th>DTO</th><th>Entity</th><th>Model</th></tr>
+    <tr><td>File</td><td><code>core/dtos/student.dto.ts</code></td><td><code>core/entities/student.entity.ts</code></td><td><code>frameworks/postgres/model/student.ts</code></td></tr>
+    <tr><td>काम</td><td>Input जाँचना</td><td>Business object</td><td>Table mapping</td></tr>
+    <tr><td>Decorators</td><td>class-validator, swagger</td><td>कोई नहीं</td><td>TypeORM (<code>@Column</code>...)</td></tr>
+    <tr><td>कब बदलता है</td><td>API का format बदले</td><td>Business की परिभाषा बदले</td><td>Table बदले</td></tr>
+  </table></div>
+  <div class="note info"><b>तीन क्यों, एक क्यों नहीं?</b>अगर एक ही class तीनों काम करे, तो DB में column जोड़ते ही वह API में अपने-आप दिखने लगेगा (जैसे कोई <code>password_hash</code> leak हो जाए), और API का format बदलते ही DB भी बदलना पड़ेगा। अलग रखने से हर बदलाव अपनी layer में रहता है।</div>
+</section>
+
+<!-- ============================ 11 APP LAYER ============================ -->
+<section id="applayer">
+  <h2><span class="num">11</span>Application layer (Use-case) क्या है?</h2>
+  <p class="sub">Application layer = <code>use-cases/</code> folder। यह बताता है कि <b>आपका app असल में करता क्या है</b>: "student बनाओ", "student update करो"। यानी app के verbs यहीं हैं।</p>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="margin-top:0">यह क्या करता है</h3>
+      <ul>
+        <li>Business नियम लागू करता है ("reg number unique हो")</li>
+        <li>काम का क्रम तय करता है: पहले check, फिर convert, फिर save</li>
+        <li>Data layer से contract (<code>IDataServices</code>) के ज़रिए बात करता है</li>
+        <li>गलत होने पर business error फेंकता है</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">यह क्या नहीं करता</h3>
+      <ul>
+        <li>❌ <code>req</code>/<code>res</code> नहीं छूता</li>
+        <li>❌ Status code तय नहीं करता</li>
+        <li>❌ SQL या TypeORM नहीं लिखता</li>
+        <li>❌ Input validation नहीं करता (वह DTO और Pipe का काम है)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>यह safe और फ़ायदेमंद क्यों है</h3>
+  <div class="grid g2">
+    <div class="card"><h4 style="margin-top:0">1. नियम एक ही जगह</h4><p>"Reg number unique" का नियम <code>create</code> और <code>update</code> दोनों में <code>assertRegNumberIsFree()</code> से लागू होता है। नियम बदलना हो तो एक जगह बदलिए, कोई route छूटेगा नहीं।</p></div>
+    <div class="card"><h4 style="margin-top:0">2. HTTP से आज़ाद</h4><p>कल यही <code>createStudent()</code> किसी CSV import, cron job, WebSocket या message queue से भी call हो सकता है, और नियम वही रहेंगे।</p></div>
+    <div class="card"><h4 style="margin-top:0">3. Database से आज़ाद</h4><p>सिर्फ़ <code>IDataServices</code> को जानता है। Postgres की जगह Mongo आए, तो use-case की एक line भी नहीं बदलेगी।</p></div>
+    <div class="card"><h4 style="margin-top:0">4. Test करना आसान</h4><p>असली DB के बिना unit test हो जाता है, बस एक fake data service दे दीजिए (नीचे देखें)।</p></div>
+  </div>
+<div class="file">उदाहरण: student.use-case.spec.ts (fake DB के साथ test)</div>
+<pre><code class="ts">const fakeDataServices = {
+  students: {
+    findOne: jest.fn().mockResolvedValue({ _id: "x", reg_number: 12205416 }), // "पहले से है"
+    create: jest.fn(),
+  },
+} as unknown as IDataServices;
+
+const useCases = new StudentUseCases(fakeDataServices);
+
+await expect(
+  useCases.createStudent({ name: "Rohit", reg_number: 12205416, dob: "15-08-2005" }),
+).rejects.toBeInstanceOf(ConflictError);          // ✅ बिना Postgres के test हो गया
+expect(fakeDataServices.students.create).not.toHaveBeenCalled();</code></pre>
+</section>
+
+<!-- ============================ 12 SAFE ============================ -->
+<section id="safe">
+  <h2><span class="num">12</span>यह पूरा design safe क्यों है?</h2>
+  <p class="sub">सुरक्षा कई परतों में है। एक परत चूक जाए तो अगली पकड़ लेती है (defense in depth)।</p>
+
+  <div class="tbl-wrap"><table>
+    <tr><th>#</th><th>सुरक्षा</th><th>कहाँ</th><th>किससे बचाती है</th></tr>
+    <tr><td>1</td><td>Whitelist + forbidNonWhitelisted</td><td><code>http.providers.ts</code></td><td>Mass assignment (<code>_id</code>, <code>isAdmin</code> भेजना)</td></tr>
+    <tr><td>2</td><td>DTO validation (type, length, 8 अंक, असली date)</td><td><code>student.dto.ts</code></td><td>गलत या ख़राब data का DB तक पहुँचना</td></tr>
+    <tr><td>3</td><td>Parameterized queries (TypeORM)</td><td><code>postgres-generic-repository.ts</code></td><td>SQL Injection, क्योंकि string जोड़कर SQL कहीं नहीं बनता</td></tr>
+    <tr><td>4</td><td>गलत UUID → <code>null</code> → 404</td><td><code>postgres-generic-repository.ts</code></td><td>Postgres error से 500 और अंदर की जानकारी leak होना</td></tr>
+    <tr><td>5</td><td>अनजाना error → "Internal server error"</td><td><code>global-exception.filter.ts</code></td><td>Stack trace या SQL client को दिखना</td></tr>
+    <tr><td>6</td><td>DB constraints (<code>UNIQUE</code>, <code>CHECK</code>)</td><td><code>model/student.ts</code> + migrations</td><td>Code में bug हो तब भी ख़राब data save नहीं होगा (आख़िरी दीवार)</td></tr>
+    <tr><td>7</td><td><code>synchronize: false</code></td><td><code>postgres-data-service.module.ts</code></td><td>App का गलती से production table बदल या मिटा देना</td></tr>
+    <tr><td>8</td><td>Config fail fast</td><td><code>app-config.module.ts</code></td><td>बिना secret या DB URL के app का आधा-अधूरा चलना</td></tr>
+    <tr><td>9</td><td>Swagger सिर्फ़ dev में</td><td><code>main.ts</code></td><td>Production में API का पूरा नक्शा public होना</td></tr>
+    <tr><td>10</td><td>AuthGuard (JWT, <code>type: "access"</code>)</td><td><code>auth.guard.ts</code></td><td>बिना login के protected route खुलना (refresh token से भी नहीं)</td></tr>
+    <tr><td>11</td><td>UNIQUE violation (<code>23505</code>) → <code>ConflictError</code> → 409</td><td><code>postgres-generic-repository.ts</code></td><td>एक साथ आई duplicate requests पर 500 मिलना</td></tr>
+  </table></div>
+
+  <h3>Error flow: duplicate reg_number पर क्या होता है</h3>
+  <div class="chain">
+    <div class="box app"><h5>Use-case</h5><pre><code>throw new ConflictError(...)</code></pre></div><div class="arr">→</div>
+    <div class="box http"><h5>GlobalExceptionFilter</h5><p><code>instanceof ConflictError</code> → 409</p></div><div class="arr">→</div>
+    <div class="box comp"><h5>Client</h5><pre><code>409 { success:false, message: "...already in use" }</code></pre></div>
+  </div>
+
+  <div class="note"><b>सीखने वाली बारीकी (advanced)</b>अगर दो requests <b>बिल्कुल एक साथ</b> एक ही reg_number भेजें, तो दोनों का <code>assertRegNumberIsFree()</code> pass हो सकता है। तब DB का <code>uq_students_reg_number</code> constraint दूसरी request को रोक देता है, यानी data safe रहता है। Postgres उस वक्त error code <code>23505</code> फेंकता है, जिसे <code>PostgresGenericRepository</code> का <code>translateErrors()</code> core के <code>ConflictError</code> में बदल देता है। इसलिए client को 500 नहीं, 409 मिलता है।<br><br><b>यह fix सही layer में क्यों है?</b> Postgres का error code सिर्फ़ frameworks layer जानती है, तो translation भी वहीं होना चाहिए। अगर filter (HTTP layer) <code>QueryFailedError</code> पहचानता, तो HTTP layer को TypeORM के बारे में जानना पड़ता, और यह layer तोड़ना होता।<br><br><b>Test किया गया:</b> एक ही reg_number के साथ 5 POST requests एक साथ भेजीं। नतीजा: 1 को 201 और 4 को 409 मिला, किसी को 500 नहीं।</div>
+</section>
+
+<!-- ============================ 13 NEW FEATURE ============================ -->
+<section id="newfeature">
+  <h2><span class="num">13</span>नया feature कैसे जोड़ें (उदाहरण: Teacher)</h2>
+  <p class="sub">अंदर से बाहर की ओर चलिए: पहले core, फिर infra, फिर use-case, फिर controller।</p>
+  <ol class="track">
+    <li><h4>Migration लिखिए <span class="tag t-infra">DB</span></h4><p><code>migrations/2026xxxx_create_teachers.sql</code> में <code>CREATE TABLE teachers (...)</code> लिखकर उसे apply कीजिए।</p></li>
+    <li><h4>Entity बनाइए <span class="tag t-core">Core</span></h4><p><code>core/entities/teacher.entity.ts</code> एक plain class होगी, और उसे <code>core/entities/index.ts</code> से export कीजिए।</p></li>
+    <li><h4>DTO बनाइए <span class="tag t-core">Core</span></h4><p><code>core/dtos/teacher.dto.ts</code> में <code>CreateTeacherDto</code> (validators के साथ) और <code>UpdateTeacherDto extends PartialType(...)</code> लिखिए।</p></li>
+    <li><h4>Contract में जोड़िए <span class="tag t-core">Core</span></h4><p><code>IDataServices</code> में <code>abstract readonly teachers: IGenericRepository&lt;Teacher&gt;;</code> जोड़िए।</p></li>
+    <li><h4>Model बनाइए <span class="tag t-infra">Infra</span></h4><p><code>frameworks/postgres/model/teacher.ts</code> में <code>@Entity({ name: "teachers" })</code> वाली class बनाइए।</p></li>
+    <li><h4>Postgres में wire कीजिए <span class="tag t-infra">Infra</span></h4><p><code>TypeOrmModule.forFeature([Student, Teacher])</code> में Teacher जोड़िए, फिर <code>PostgresDataServices</code> में <code>@InjectRepository(TeacherModel)</code> और <code>this.teachers = new PostgresGenericRepository(...)</code> लिखिए।</p></li>
+    <li><h4>Use-case <span class="tag t-app">App</span></h4><p><code>use-cases/teacher/teacher.use-case.ts</code> में नियम लिखिए। DTO को Entity में बदलना हो तो उसी file में <code>private</code> mapping method रखिए। गलती पर सिर्फ़ <code>NotFoundError</code> या <code>ConflictError</code> फेंकिए।</p></li>
+    <li><h4>Use-case module <span class="tag t-app">App</span></h4><p><code>TeacherUseCasesModule</code> बनाइए: <code>imports: [DataServicesModule]</code>, <code>providers</code>, <code>exports</code>।</p></li>
+    <li><h4>Controller <span class="tag t-http">HTTP</span></h4><p><code>controllers/teacher.controller.ts</code> में <code>@Controller("api/teachers")</code> लिखिए। हर method के ऊपर inline <code>@ApiOperation</code> और <code>@ApiResponse</code> लगाइए, और method में सिर्फ़ एक use-case call हो।</p></li>
+    <li><h4>AppModule में register कीजिए <span class="tag t-comp">Wiring</span></h4><p><code>imports</code> में <code>TeacherUseCasesModule</code> और <code>controllers</code> में <code>TeacherController</code> जोड़िए। इसके बाद Swagger <code>/api</code> पर Teachers दिखने लगेगा।</p></li>
+  </ol>
+</section>
+
+<!-- ============================ 14 MISTAKES ============================ -->
+<section id="mistakes">
+  <h2><span class="num">14</span>Juniors की आम गलतियाँ</h2>
+  <div class="grid g2">
+    <div class="card"><h4 style="margin-top:0">❌ Controller में business logic</h4><p>Controller में <code>if (existing) ...</code> या DB call लिखना। ✅ सही तरीका: controller सिर्फ़ use-case call करे।</p></div>
+    <div class="card"><h4 style="margin-top:0">❌ Use-case में <code>HttpException</code></h4><p><code>throw new NotFoundException()</code> (Nest का HTTP error)। ✅ <code>throw new NotFoundError("Student")</code> (domain error) फेंकिए, ताकि status code filter तय करे।</p></div>
+    <div class="card"><h4 style="margin-top:0">❌ Use-case में typeorm import</h4><p><code>Repository&lt;Student&gt;</code> सीधे use-case में inject करना। ✅ सिर्फ़ <code>IDataServices</code> inject कीजिए।</p></div>
+    <div class="card"><h4 style="margin-top:0">❌ Entity और Model को मिलाना</h4><p><code>core/entities</code> में <code>@Column</code> लगा देना। ✅ Entity plain रहे, और decorators सिर्फ़ <code>frameworks/postgres/model</code> में हों।</p></div>
+    <div class="card"><h4 style="margin-top:0">❌ DTO field पर decorator भूलना</h4><p>बिना decorator वाला field whitelist में नहीं माना जाता, इसलिए उसे भेजने पर "should not exist" error आएगा। ✅ हर field पर कम से कम एक validator (<code>@IsString</code>, <code>@IsOptional</code>...) लगाइए।</p></div>
+    <div class="card"><h4 style="margin-top:0">❌ Provider register करना भूलना</h4><p>इससे "Nest can't resolve dependencies" error आता है। ✅ Class को module के <code>providers</code> में डालिए, और दूसरे module में चाहिए तो <code>exports</code> में भी।</p></div>
+    <div class="card"><h4 style="margin-top:0">❌ Controller को AppModule में न जोड़ना</h4><p>इससे route 404 देता है। ✅ <code>controllers: [...]</code> में जोड़िए।</p></div>
+    <div class="card"><h4 style="margin-top:0">❌ Production में <code>synchronize: true</code></h4><p>इससे TypeORM खुद table बदल देता है और data जा सकता है। ✅ Migrations इस्तेमाल कीजिए, जैसा यह project करता है।</p></div>
+  </div>
+</section>
+
+<!-- ============================ 15 EVCITY ============================ -->
+<section id="evcity">
+  <h2><span class="num">15</span>evcityride_backend से तुलना (audit)</h2>
+  <p class="sub">यह project evcityride के ढाँचे पर बना है: वही folders, वही <code>IDataServices</code> + <code>IGenericRepository</code>, और हर use-case folder में 2 files। फ़र्क इतना है कि कुछ जगह evcityride में layers आपस में मिल गई हैं, और यहाँ उन्हें अलग रखा गया है।</p>
+
+  <h3>जो दोनों में एक जैसा है ✅</h3>
+  <ul>
+    <li><code>core/</code> (entities, dtos, abstracts) → <code>use-cases/&lt;feature&gt;/</code> (2 files) → <code>controllers/</code> → <code>frameworks/&lt;db&gt;/</code> → <code>services/data-services</code></li>
+    <li><code>IDataServices</code> abstract class को DI token बनाना और <code>{ provide: IDataServices, useClass: ... }</code> से bind करना</li>
+    <li>Generic repository, <code>onApplicationBootstrap()</code> में repositories बनाना</li>
+    <li>DTO पर class-validator + Swagger decorators, और global <code>ValidationPipe</code></li>
+  </ul>
+
+  <h3>evcityride में मिले layer-breaks (वहाँ अभी बदले नहीं गए हैं)</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>evcityride में</th><th>कितनी जगह</th><th>दिक्कत क्या है</th><th>इस project में</th></tr>
+    <tr><td>Use-case <code>NotFoundException</code> / <code>BadRequestException</code> (HTTP errors) फेंकता है</td><td>24 में से 18 use-case files</td><td>Business layer HTTP जानने लगती है, और cron/socket से call करने पर भी HTTP error बनता है</td><td>Domain errors (<code>NotFoundError</code>, <code>ConflictError</code>) + <code>GlobalExceptionFilter</code></td></tr>
+    <tr><td>Use-case <code>{ response: 200, status: true, data }</code> लौटाता है</td><td>21 files</td><td>Response का format बनाना HTTP layer का काम है</td><td>Use-case entity लौटाता है, controller <code>HttpResponse.ok()</code> लगाता है</td></tr>
+    <tr><td>Use-case <code>mongoose</code> import करता है</td><td>11 files</td><td>Business layer DB से चिपक जाती है, और DB बदलने पर use-case बदलना पड़ता है</td><td>Use-case में कोई typeorm import नहीं</td></tr>
+    <tr><td>Use-case या उसका module <code>frameworks/</code> से import करता है</td><td>5 files (booking, booking-enquiry, role)</td><td><code>DataServicesModule</code> वाला switch bypass हो जाता है</td><td>सिर्फ़ <code>DataServicesModule</code></td></tr>
+    <tr><td><code>core/abstracts/mongoose.interfaces.ts</code></td><td>1</td><td>Core (सबसे अंदर की layer) mongoose import करती है</td><td>Core में कोई DB import नहीं</td></tr>
+    <tr><td>Generic contract में <code>getAllPlans</code>, <code>getAllVehicles</code>, <code>getAllUserDetails</code>, <code>aggregate</code>, <code>buildLookupStage</code></td><td>Contract में</td><td>"Generic" में entity-specific और Mongo-specific methods आ गए, तो Student repo के पास भी <code>getAllPlans()</code> है</td><td>Contract में सिर्फ़ वे methods जो हर DB दे सकता है</td></tr>
+    <tr><td><code>IGenericRepository&lt;any&gt;</code></td><td>23 में से 11 repositories</td><td>Type safety ख़त्म, typo पकड़ में नहीं आते</td><td><code>IGenericRepository&lt;Student&gt;</code></td></tr>
+    <tr><td>Controller में <code>if (!x) throw new BadRequestException</code></td><td><code>admin-user.controller.ts</code> में 22 जगह</td><td>Validation DTO का काम है, यहाँ हर endpoint पर दोहराना पड़ता है</td><td>DTO + global <code>ValidationPipe</code></td></tr>
+    <tr><td>Controller में <code>@Res()</code> + <code>try/catch</code> + <code>error: error.message</code></td><td><code>admin-user.controller.ts</code></td><td>हर error 500 बनता है (404 भी), और अंदर की जानकारी client तक leak होती है</td><td>कोई <code>@Res()</code> नहीं, errors filter संभालता है</td></tr>
+  </table></div>
+  <div class="note info"><b>मतलब यह नहीं कि evcityride गलत है</b>वह एक बड़ा, चलता हुआ production project है, और उसमें ये shortcuts जल्दी काम निकालने के लिए लिए गए होंगे। नया code लिखते वक्त इस project वाला तरीका अपनाइए। पुराना code तभी बदलिए जब उस हिस्से को वैसे भी छूना हो।</div>
+</section>
+
+<!-- ============================ 16 GLOSSARY ============================ -->
+<section id="glossary">
+  <h2><span class="num">16</span>शब्दकोश</h2>
+  <div class="tbl-wrap"><table>
+    <tr><th>शब्द</th><th>आसान मतलब</th></tr>
+    <tr><td>Decorator</td><td><code>@</code> से शुरू होने वाला sticker जो class या method के बारे में Nest को जानकारी देता है</td></tr>
+    <tr><td>Module</td><td>Department। <code>imports</code>, <code>providers</code>, <code>controllers</code> और <code>exports</code> का समूह</td></tr>
+    <tr><td>Provider</td><td>Nest जिस class का object बनाकर बाँटता है (<code>@Injectable</code>)</td></tr>
+    <tr><td>Dependency Injection</td><td>खुद <code>new</code> मत करो, constructor में माँगो, Nest दे देगा</td></tr>
+    <tr><td>Token</td><td>DI की चाबी, जैसे <code>IDataServices</code> या <code>"APP_CONFIG"</code></td></tr>
+    <tr><td>DTO</td><td>Input का नियम-पत्र, यानी API का दरवाज़ा</td></tr>
+    <tr><td>Entity</td><td>Business object, plain class</td></tr>
+    <tr><td>Model</td><td>Database table की mapping (TypeORM)</td></tr>
+    <tr><td>Use-case</td><td>App का एक काम और उसके नियम (application layer)</td></tr>
+    <tr><td>Repository</td><td>Data लाने और रखने वाली class, जो DB की भाषा बोलती है</td></tr>
+    <tr><td>Generic</td><td><code>&lt;T&gt;</code>, यानी एक ही code हर type के लिए</td></tr>
+    <tr><td>Abstract class</td><td>सिर्फ़ नियम, बिना code। बच्चे class उसे implement करते हैं</td></tr>
+    <tr><td>Pipe</td><td>Data को जाँचने या बदलने वाला (ValidationPipe)</td></tr>
+    <tr><td>Guard</td><td>अंदर जाने देना है या नहीं, यह तय करता है (AuthGuard)</td></tr>
+    <tr><td>Exception Filter</td><td>Error को पकड़कर साफ़ response बनाता है</td></tr>
+    <tr><td>Migration</td><td>Table बनाने या बदलने वाली SQL file, version के साथ</td></tr>
+    <tr><td>Dependency Inversion</td><td>ऊपर वाला code abstract पर निर्भर रहे, concrete पर नहीं</td></tr>
+    <tr><td>Composition root</td><td>वह जगह जहाँ सारे टुकड़े आपस में जोड़े जाते हैं (<code>app.module.ts</code>)</td></tr>
+  </table></div>
+</section>
+
+<footer>
+  इस project के असली code (<code>src/</code>) के आधार पर बनाया गया। Code बदले तो यह guide भी अपडेट करें।
+</footer>
+</main>
+</div>
+
+<script>
+// ---------- tiny TS/JSON highlighter ----------
+(function(){
+  const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const re = /((?<!:)\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`[^`]*`)|(@\w+)|\b(import|from|export|class|const|async|await|return|new|private|readonly|constructor|if|throw|abstract|extends|implements|function|let|type|interface|true|false|null|as)\b|\b(\d+)\b/g;
+  document.querySelectorAll("pre code").forEach(el => {
+    const src = el.textContent;
+    let out = "", last = 0, m;
+    re.lastIndex = 0;
+    while ((m = re.exec(src))) {
+      out += esc(src.slice(last, m.index));
+      const cls = m[1] ? "c" : m[2] ? "s" : m[3] ? "d" : m[4] ? "k" : "n";
+      out += '<span class="' + cls + '">' + esc(m[0]) + "</span>";
+      last = re.lastIndex;
+    }
+    out += esc(src.slice(last));
+    el.innerHTML = out;
+  });
+})();
+
+// ---------- theme toggle ----------
+(function(){
+  const root = document.documentElement, btn = document.getElementById("themeBtn");
+  try { const t = localStorage.getItem("nest-guide-theme"); if (t) root.dataset.theme = t; } catch(e){}
+  btn.addEventListener("click", () => {
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("nest-guide-theme", root.dataset.theme); } catch(e){}
+  });
+})();
+
+// ---------- tabs ----------
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
+  const group = t.parentElement;
+  group.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === t));
+  let pane = group.nextElementSibling;
+  while (pane && pane.classList.contains("tabpane")) { pane.classList.toggle("on", pane.id === t.dataset.tab); pane = pane.nextElementSibling; }
+}));
+
+// ---------- journey stepper ----------
+(function(){
+  const steps = [
+    { t: "Client request भेजता है", b: `<p>Postman या frontend यह request भेजता है:</p><pre><code>POST http://localhost:3005/api/students
+Content-Type: application/json
+
+{ "name": "  Rohit Sharma ", "reg_number": 12205416, "dob": "15-08-2005" }</code></pre><p>ध्यान दें कि name के आगे-पीछे space हैं। आगे देखेंगे कि वे कहाँ हटते हैं।</p>` },
+    { t: "Nest app request लेता है", b: `<p><code>main.ts</code> में <code>NestFactory.create(AppModule)</code> ने app बनाया था और <code>app.listen(3005)</code> port पर सुन रहा है।</p><p>अंदर असल में <b>Express</b> server चल रहा है, क्योंकि Nest उसके ऊपर बना है। CORS middleware पहले चलता है।</p>` },
+    { t: "Router सही handler ढूँढता है", b: `<p>Start होते वक्त Nest ने सारे controllers पढ़कर route table बना ली थी:</p><pre><code>@Controller("api/students") + @Post()  →  StudentController.create</code></pre><p>Method और path दोनों match हुए, इसलिए अब यही handler चलेगा। पर उससे पहले Guard और Pipe चलते हैं। Student routes पर कोई Guard नहीं है, इसलिए सीधे Pipe चलेगा।</p>` },
+    { t: "ValidationPipe DTO जाँचता है", b: `<p><code>@Body() dto: CreateStudentDto</code> देखकर global ValidationPipe:</p><ol><li>JSON को <code>CreateStudentDto</code> object बनाता है (<code>transform</code>)</li><li><code>@Transform(trim)</code> लगाता है, तो <code>"  Rohit Sharma "</code> → <code>"Rohit Sharma"</code></li><li>हर नियम जाँचता है: name string है और 100 से छोटा है? reg_number 8 अंक का है? dob असली और past date है?</li><li>कोई extra field हो तो reject करता है</li></ol><p>कुछ भी fail हुआ तो <b>400</b> के साथ सीधे Filter पर। Controller चलेगा ही नहीं।</p>` },
+    { t: "Controller use-case को call करता है", b: `<pre><code>async create(@Body() dto: CreateStudentDto) {
+  const student = await this.studentUseCases.createStudent(dto);
+  return HttpResponse.ok(student, "Student created successfully");
+}</code></pre><p>Controller ने कोई नियम नहीं जाँचा। उसने बस <b>एक</b> use-case call किया। <code>studentUseCases</code> उसे DI से मिला था।</p>` },
+    { t: "Use-case: business नियम", b: `<pre><code>await this.assertRegNumberIsFree(dto.reg_number);</code></pre><p>यह <code>dataServices.students.findOne({ reg_number })</code> से DB में देखता है। पहले से कोई student है तो:</p><pre><code>throw new ConflictError("Registration number 12205416 is already in use");</code></pre><p>Use-case को नहीं पता कि यह 409 बनेगा। यह फ़ैसला Filter करेगा।</p>` },
+    { t: "Mapping: DTO → Entity", b: `<pre><code>const student = this.toNewStudent(dto);   // उसी use-case का private method
+// student.name = "Rohit Sharma"
+// student.reg_number = 12205416
+// student.dob = Date(2005-08-15T00:00:00Z)   ← string से Date</code></pre><p>अब data API की shape से निकलकर business की shape (Entity) में आ गया है।</p>` },
+    { t: "Contract के ज़रिए save", b: `<pre><code>return this.dataServices.students.create(student);</code></pre><p><code>dataServices</code> का type <code>IDataServices</code> (abstract) है, पर runtime पर Nest ने इसमें <code>PostgresDataServices</code> डाला था, क्योंकि <code>postgres-data-service.module.ts</code> में लिखा है:</p><pre><code>{ provide: IDataServices, useClass: PostgresDataServices }</code></pre><p>और <code>students</code> असल में <code>PostgresGenericRepository&lt;Student&gt;</code> है।</p>` },
+    { t: "PostgresGenericRepository.create()", b: `<pre><code>create(item, session?) {
+  const repo = this.repo(session);       // transaction हो तो उसका repo
+  return repo.save(repo.create(item));
+}</code></pre><p>यह generic code है, यानी Student, Teacher, कोई भी entity हो, यही code चलेगा।</p>` },
+    { t: "TypeORM SQL चलाता है", b: `<p>TypeORM <code>model/student.ts</code> की mapping देखकर parameterized SQL बनाता है, जो SQL injection से safe है:</p><pre><code>INSERT INTO "students"("name","reg_number","dob") VALUES ($1,$2,$3)
+RETURNING "id","created_at","updated_at"</code></pre><p>Postgres <code>id</code> (uuid) और timestamps भरता है। <code>UNIQUE</code> और <code>CHECK</code> constraints आख़िरी सुरक्षा हैं।</p>` },
+    { t: "वापसी: 201 Created", b: `<p>Saved Student repository से use-case, फिर use-case से controller तक लौटता है। Controller उसे लपेटता है:</p><pre><code>HTTP/1.1 201 Created
+{
+  "success": true,
+  "message": "Student created successfully",
+  "data": {
+    "_id": "3f6c1d2e-8b4a-4c9e-9f1a-2b7d5e8c4a10",
+    "name": "Rohit Sharma",
+    "reg_number": 12205416,
+    "dob": "2005-08-15T00:00:00.000Z",
+    "created_at": "2026-11-16T09:30:00.000Z",
+    "updated_at": "2026-11-16T09:30:00.000Z"
+  }
+}</code></pre><p><code>@Post()</code> का default status code 201 होता है।</p>` },
+    { t: "Error रास्ता: GlobalExceptionFilter", b: `<p>ऊपर किसी भी step पर error आए तो सीधे यहाँ आता है:</p><ul><li>Pipe का <code>BadRequestException</code> → <b>400</b> + <code>errors: [...]</code></li><li>Use-case का <code>ConflictError</code> → <b>409</b></li><li>Use-case का <code>NotFoundError</code> → <b>404</b></li><li>बाकी कुछ भी (DB down, bug) → <b>500</b> "Internal server error", और details सिर्फ़ server log में</li></ul><pre><code>{ "success": false, "statusCode": 409,
+  "message": "Registration number 12205416 is already in use",
+  "path": "/api/students", "timestamp": "..." }</code></pre>` },
+  ];
+  const nodes = [...document.querySelectorAll("#flow .fnode")];
+  const title = document.getElementById("stepTitle"), body = document.getElementById("stepBody"),
+        count = document.getElementById("stepCount"), prev = document.getElementById("prevBtn"), next = document.getElementById("nextBtn");
+  let i = 0;
+  function hl(root){
+    root.querySelectorAll("pre code").forEach(el => {
+      const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      const re = /((?<!:)\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*")|(@\w+)|\b(const|async|await|return|new|throw|INSERT|INTO|VALUES|RETURNING|true|false)\b|\b(\d+)\b/g;
+      const src = el.textContent; let out = "", last = 0, m;
+      while ((m = re.exec(src))) { out += esc(src.slice(last, m.index)); const c = m[1]?"c":m[2]?"s":m[3]?"d":m[4]?"k":"n"; out += '<span class="'+c+'">'+esc(m[0])+"</span>"; last = re.lastIndex; }
+      el.innerHTML = out + esc(src.slice(last));
+    });
+  }
+  function show(n){
+    i = Math.max(0, Math.min(steps.length - 1, n));
+    nodes.forEach((el, k) => el.classList.toggle("on", k === i));
+    count.textContent = "Step " + (i + 1) + " / " + steps.length;
+    title.textContent = steps[i].t;
+    body.innerHTML = steps[i].b;
+    hl(body);
+    prev.disabled = i === 0;
+    next.disabled = i === steps.length - 1;
+  }
+  nodes.forEach((el, k) => el.addEventListener("click", () => show(k)));
+  prev.addEventListener("click", () => show(i - 1));
+  next.addEventListener("click", () => show(i + 1));
+  show(0);
+})();
+
+// ---------- active TOC ----------
+(function(){
+  const links = [...document.querySelectorAll("nav.toc a")];
+  const map = new Map(links.map(a => [a.getAttribute("href").slice(1), a]));
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { links.forEach(a => a.classList.remove("active")); const a = map.get(e.target.id); if (a) a.classList.add("active"); }
+  }), { rootMargin: "-40% 0px -55% 0px" });
+  document.querySelectorAll("main section[id]").forEach(s => io.observe(s));
+})();
+</script>
+</body>
+</html>

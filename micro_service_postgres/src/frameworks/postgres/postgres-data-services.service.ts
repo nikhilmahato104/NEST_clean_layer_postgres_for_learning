@@ -17,12 +17,15 @@ export class PostgresDataServices
   students: IGenericRepository<Student>;
 
   constructor(
+    // Typed with the TypeORM model (the table), not the core entity.
     @InjectRepository(StudentModel)
-    private StudentRepository: Repository<Student>,
+    private StudentRepository: Repository<StudentModel>,
   ) {}
 
   onApplicationBootstrap() {
-    this.students = new PostgresGenericRepository<Student>(
+    // The model has every field of the core Student entity, so a repository of
+    // models satisfies the IGenericRepository<Student> contract.
+    this.students = new PostgresGenericRepository<StudentModel>(
       this.StudentRepository,
     );
   }

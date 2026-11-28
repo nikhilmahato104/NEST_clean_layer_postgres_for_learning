@@ -1,6 +1,5 @@
 import { Module } from "@nestjs/common";
 import { DataServicesModule } from "../../services/data-services/data-services.module";
-import { StudentFactoryService } from "./student-factory.service";
 import { StudentUseCases } from "./student.use-case";
 
 /**
@@ -9,7 +8,7 @@ import { StudentUseCases } from "./student.use-case";
  */
 @Module({
   imports: [DataServicesModule],
-  providers: [StudentFactoryService, StudentUseCases],
+  providers: [StudentUseCases],
   exports: [StudentUseCases],
 })
 export class StudentUseCasesModule {}

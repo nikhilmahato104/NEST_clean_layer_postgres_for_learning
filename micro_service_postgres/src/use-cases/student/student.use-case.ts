@@ -5,9 +5,9 @@ import {
   PaginationQueryDto,
   UpdateStudentDto,
 } from "../../core/dtos";
+import { parseDdMmYyyy } from "../../core/dtos/validators/date-dd-mm-yyyy.validator";
 import { Student } from "../../core/entities";
 import { ConflictError, NotFoundError } from "../../core/errors";
-import { StudentFactoryService } from "./student-factory.service";
 
 /**
  * USE-CASE LAYER: every business rule for students lives here.
@@ -20,15 +20,12 @@ import { StudentFactoryService } from "./student-factory.service";
  */
 @Injectable()
 export class StudentUseCases {
-  constructor(
-    private readonly dataServices: IDataServices,
-    private readonly studentFactory: StudentFactoryService,
-  ) {}
+  constructor(private readonly dataServices: IDataServices) {}
 
   async createStudent(dto: CreateStudentDto): Promise<Student> {
     await this.assertRegNumberIsFree(dto.reg_number);
 
-    const student = this.studentFactory.createNewStudent(dto);
+    const student = this.toNewStudent(dto);
     return this.dataServices.students.create(student);
   }
 
@@ -61,7 +58,7 @@ export class StudentUseCases {
       await this.assertRegNumberIsFree(dto.reg_number);
     }
 
-    const changes = this.studentFactory.updateStudent(dto);
+    const changes = this.toStudentChanges(dto);
     const updated = await this.dataServices.students.update(id, changes);
     if (!updated) throw new NotFoundError("Student");
     return updated;
@@ -81,5 +78,27 @@ export class StudentUseCases {
         `Registration number ${regNumber} is already in use`,
       );
     }
+  }
+
+  // ---------------------------------------------------------------------------
+  // DTO -> Entity mapping
+  // The API takes dob as "15-08-2005"; the entity stores a real Date.
+  // ---------------------------------------------------------------------------
+
+  private toNewStudent(dto: CreateStudentDto): Student {
+    const student = new Student();
+    student.name = dto.name;
+    student.reg_number = dto.reg_number;
+    student.dob = parseDdMmYyyy(dto.dob);
+    return student;
+  }
+
+  /** Copies only the fields the client actually sent. */
+  private toStudentChanges(dto: UpdateStudentDto): Partial<Student> {
+    const changes: Partial<Student> = {};
+    if (dto.name !== undefined) changes.name = dto.name;
+    if (dto.reg_number !== undefined) changes.reg_number = dto.reg_number;
+    if (dto.dob !== undefined) changes.dob = parseDdMmYyyy(dto.dob);
+    return changes;
   }
 }

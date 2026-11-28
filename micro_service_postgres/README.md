@@ -38,8 +38,8 @@ Rules and commands: [migrations/README.md](migrations/README.md).
 1. `core/entities/course.entity.ts` and `core/dtos/course.dto.ts`
 2. `migrations/<yyyymmddHHMMSS>_create_courses.sql`, then apply it on dev
 3. `frameworks/postgres/model/course.ts` (TypeORM entity, matching the migration)
-4. `use-cases/course/`: factory, use-case, module
-5. `controllers/course.controller.ts` and `controllers/docs/course.docs.ts`
+4. `use-cases/course/`: `course.use-case.ts` and `course-use-cases.module.ts`
+5. `controllers/course.controller.ts` (Swagger decorators inline, above each handler)
 6. Wire it up: a `courses` property in `IDataServices` and `PostgresDataServices`, a `forFeature` entry in
    `postgres-data-service.module.ts`, and the module + controller in `app.module.ts`
 

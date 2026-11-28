@@ -5,11 +5,16 @@ import {
   FindOptionsOrder,
   FindOptionsWhere,
   ObjectLiteral,
+  QueryFailedError,
   Repository,
 } from "typeorm";
-import { IGenericRepository, PaginatedResult } from "../../core/abstracts";
+import { IGenericRepository } from "../../core/abstracts";
+import { ConflictError } from "../../core/errors";
 
 type SortInput = Record<string, 1 | -1 | "asc" | "desc">;
+
+/** Postgres error code for a UNIQUE constraint violation. */
+const PG_UNIQUE_VIOLATION = "23505";
 
 /**
  * FRAMEWORKS LAYER: PostgreSQL (TypeORM) implementation of IGenericRepository.
@@ -18,6 +23,8 @@ type SortInput = Record<string, 1 | -1 | "asc" | "desc">;
  * Translations done here, and only here:
  *  - sort `{ created_at: -1 }` -> TypeORM order `{ created_at: "DESC" }`
  *  - malformed uuid -> null (Postgres would otherwise throw and return a 500)
+ *  - UNIQUE violation -> core ConflictError (409), e.g. when two requests race
+ *    past the use-case's duplicate check and the database constraint stops one
  *  - `session` is a TypeORM EntityManager, e.g. from `dataSource.transaction(...)`
  */
 export class PostgresGenericRepository<T extends ObjectLiteral>
@@ -56,7 +63,7 @@ export class PostgresGenericRepository<T extends ObjectLiteral>
 
   create(item: T, session?: EntityManager): Promise<T> {
     const repo = this.repo(session);
-    return repo.save(repo.create(item as DeepPartial<T>));
+    return this.translateErrors(repo.save(repo.create(item as DeepPartial<T>)));
   }
 
   async update(
@@ -68,7 +75,9 @@ export class PostgresGenericRepository<T extends ObjectLiteral>
     const repo = this.repo(session);
     const existing = await repo.findOne({ where: this.byId(id) });
     if (!existing) return null;
-    return repo.save(repo.merge(existing, item as DeepPartial<T>));
+    return this.translateErrors(
+      repo.save(repo.merge(existing, item as DeepPartial<T>)),
+    );
   }
 
   find(filter: FindOptionsWhere<T>, session?: EntityManager): Promise<T[]> {
@@ -139,30 +148,33 @@ export class PostgresGenericRepository<T extends ObjectLiteral>
     update: Partial<T>,
     session?: EntityManager,
   ): Promise<any> {
-    return this.repo(session).update(filter, update);
+    return this.translateErrors(this.repo(session).update(filter, update));
   }
 
-  // ---------------------------------------------------------------------------
-  // MongoDB-only operations. Postgres has no aggregation pipelines or $lookup.
   // For joins/reports, add a QueryBuilder method in an entity-specific
-  // repository (e.g. PostgresBookingRepository extends PostgresGenericRepository).
-  // ---------------------------------------------------------------------------
-
-  aggregate<R = any>(): Promise<R[]> {
-    return Promise.reject(this.mongoOnly("aggregate"));
-  }
-
-  aggregateWithPagination<R = any>(): Promise<PaginatedResult<R>> {
-    return Promise.reject(this.mongoOnly("aggregateWithPagination"));
-  }
-
-  buildLookupStage(): any[] {
-    throw this.mongoOnly("buildLookupStage");
-  }
+  // repository (e.g. PostgresBookingRepository extends PostgresGenericRepository)
+  // and expose it through IDataServices with its own abstract contract.
 
   // ---------------------------------------------------------------------------
   // Helpers
   // ---------------------------------------------------------------------------
+
+  /** Turns database errors that have a business meaning into core errors. */
+  private async translateErrors<R>(work: Promise<R>): Promise<R> {
+    try {
+      return await work;
+    } catch (error) {
+      if (
+        error instanceof QueryFailedError &&
+        (error.driverError as { code?: string })?.code === PG_UNIQUE_VIOLATION
+      ) {
+        throw new ConflictError(
+          "A record with the same unique value already exists",
+        );
+      }
+      throw error;
+    }
+  }
 
   /** Uses the transaction's EntityManager when one is passed in. */
   private repo(session?: EntityManager): Repository<T> {
@@ -185,11 +197,5 @@ export class PostgresGenericRepository<T extends ObjectLiteral>
       order[key] = direction === -1 || direction === "desc" ? "DESC" : "ASC";
     }
     return order as FindOptionsOrder<T>;
-  }
-
-  private mongoOnly(method: string): Error {
-    return new Error(
-      `${method}() is MongoDB-only and is not available on PostgreSQL. Use a QueryBuilder in an entity-specific repository.`,
-    );
   }
 }
