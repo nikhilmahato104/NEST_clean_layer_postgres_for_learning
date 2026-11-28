@@ -43,7 +43,7 @@ async function bootstrap() {
   const port = Number(process.env.PORT) || (isProduction ? 3006 : 3005);
   await app.listen(port);
   Logger.log(
-    `Server running on port ${port} (${process.env.NODE_ENV ?? "local"})`,
+    `Server running on port ${`http://localhost:${port}`} (${process.env.NODE_ENV ?? "local"})`,
     "Bootstrap",
   );
 }
