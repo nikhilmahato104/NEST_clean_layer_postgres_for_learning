@@ -20,8 +20,8 @@ import { PostgresDataServices } from "./postgres-data-services.service";
         type: "postgres",
         url: config.DATABASE_URL,
         autoLoadEntities: true,
-        // Schema changes are applied manually from /migrations, so the app never
-        // alters the schema itself, on dev or prod. See migrations/README.md.
+        // Schema changes come only from `npm run migration:run` (src/migrations),
+        // so the app never alters the schema itself, on dev or prod. See README.md.
         synchronize: false,
         migrationsRun: false,
       }),

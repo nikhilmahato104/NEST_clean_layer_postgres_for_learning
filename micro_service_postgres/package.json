@@ -21,7 +21,15 @@
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
-    "test:e2e": "jest --config ./test/jest-e2e.json"
+    "test:e2e": "jest --config ./test/jest-e2e.json",
+    "migration:generate": "typeorm-ts-node-commonjs migration:generate -d src/configuration/data-source.ts src/migrations/GeneratedMigration",
+    "migration:create": "typeorm-ts-node-commonjs migration:create src/migrations/NewMigration",
+    "migration:run": "typeorm-ts-node-commonjs migration:run -d src/configuration/data-source.ts",
+    "migration:revert": "typeorm-ts-node-commonjs migration:revert -d src/configuration/data-source.ts",
+    "migration:show": "typeorm-ts-node-commonjs migration:show -d src/configuration/data-source.ts",
+    "migration:run:prod": "cross-env NODE_ENV=prod typeorm-ts-node-commonjs migration:run -d src/configuration/data-source.ts",
+    "migration:revert:prod": "cross-env NODE_ENV=prod typeorm-ts-node-commonjs migration:revert -d src/configuration/data-source.ts",
+    "migration:show:prod": "cross-env NODE_ENV=prod typeorm-ts-node-commonjs migration:show -d src/configuration/data-source.ts"
   },
   "dependencies": {
     "@aws-sdk/client-cloudwatch-logs": "^3.812.0",

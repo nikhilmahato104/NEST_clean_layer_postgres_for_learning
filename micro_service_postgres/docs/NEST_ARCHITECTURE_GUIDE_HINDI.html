@@ -238,6 +238,7 @@ footer{border-top:1px solid var(--border);margin-top:60px;padding:24px 0;color:v
     <li><a href="#applayer">Application layer क्या है</a></li>
     <li><a href="#safe">यह design safe क्यों है</a></li>
     <li><a href="#newfeature">नया feature कैसे जोड़ें</a></li>
+    <li><a href="#migrations">Database migrations</a></li>
     <li><a href="#mistakes">Juniors की आम गलतियाँ</a></li>
     <li><a href="#evcity">evcityride से तुलना</a></li>
     <li><a href="#glossary">शब्दकोश</a></li>
@@ -257,7 +258,8 @@ footer{border-top:1px solid var(--border);margin-top:60px;padding:24px 0;color:v
       <li><a href="#express">Express बनाम Nest</a></li><li><a href="#journey">POST /api/students का सफ़र</a></li>
       <li><a href="#tracking">Endpoint से code तक पहुँचना</a></li><li><a href="#dto">DTO क्यों ज़रूरी है</a></li>
       <li><a href="#applayer">Application layer क्या है</a></li><li><a href="#safe">यह design safe क्यों है</a></li>
-      <li><a href="#newfeature">नया feature कैसे जोड़ें</a></li><li><a href="#mistakes">Juniors की आम गलतियाँ</a></li>
+      <li><a href="#newfeature">नया feature कैसे जोड़ें</a></li><li><a href="#migrations">Database migrations</a></li>
+      <li><a href="#mistakes">Juniors की आम गलतियाँ</a></li>
       <li><a href="#evcity">evcityride से तुलना</a></li><li><a href="#glossary">शब्दकोश</a></li>
     </ol>
   </details>
@@ -333,11 +335,15 @@ footer{border-top:1px solid var(--border);margin-top:60px;padding:24px 0;color:v
 │   │       ├── postgres-data-services.service.ts
 │   │       └── postgres-data-service.module.ts <span class="cm">← DB connection + binding</span>
 │   │
-│   └── <span class="hl" style="color:var(--comp)">services/</span>                       <span class="cm">🟪 जोड़ने वाला code</span>
-│       ├── config/                     <span class="cm">← .env से typed config</span>
-│       └── data-services/data-services.module.ts <span class="cm">← "कौन सा DB?" का फ़ैसला</span>
+│   ├── <span class="hl" style="color:var(--comp)">services/</span>                       <span class="cm">🟪 जोड़ने वाला code</span>
+│   │   ├── config/                     <span class="cm">← .env से typed config</span>
+│   │   └── data-services/data-services.module.ts <span class="cm">← "कौन सा DB?" का फ़ैसला</span>
+│   │
+│   ├── <span class="hl" style="color:var(--infra)">migrations/</span>                     <span class="cm">🗂️ table बनाने/बदलने वाली files</span>
+│   │   └── 1794360363000-CreateStudents.ts <span class="cm">← students table (npm run migration:run)</span>
+│   └── <span class="hl" style="color:var(--infra)">configuration/</span>
+│       └── data-source.ts              <span class="cm">← सिर्फ़ migration CLI का DB connection</span>
 │
-├── migrations/*.sql                    <span class="cm">← table बनाने वाली SQL</span>
 ├── .env.dev / .env.prod                <span class="cm">← DATABASE_URL, TOKEN_SECRET</span>
 └── docs/                               <span class="cm">← यह guide</span></div>
 </section>
@@ -782,7 +788,7 @@ export class PostgresDataServices implements IDataServices, OnApplicationBootstr
     <dl class="qa">
       <dt>क्या है?</dt><dd>पूरे आर्किटेक्चर का <b>सबसे ज़रूरी जोड़</b>। यहाँ Nest को बताया जाता है: <i>"जब भी कोई <code>IDataServices</code> माँगे, उसे <code>PostgresDataServices</code> दे देना।"</i></dd>
       <dt>Dependency Inversion</dt><dd>Use-case abstract चीज़ माँगता है और यहाँ उसे concrete चीज़ से जोड़ा जाता है। इसी को Dependency Inversion Principle (SOLID का "D") कहते हैं।</dd>
-      <dt>synchronize: false</dt><dd>App कभी खुद table नहीं बदलेगा। Table <code>migrations/*.sql</code> से हाथ से बनाई जाती है, जो production में safe है।</dd>
+      <dt>synchronize: false</dt><dd>App कभी खुद table नहीं बदलेगा। Table <code>npm run migration:run</code> से बनती/बदलती है (<code>src/migrations/</code>), जो production में safe है।</dd>
     </dl>
 <pre><code class="ts">@Module({
   imports: [
@@ -801,7 +807,7 @@ export class PostgresDataServiceModule {}</code></pre>
     <dl class="qa">
       <dt>क्या है?</dt><dd>Postgres की table <code>students</code> कैसी दिखती है: columns, types, unique और check constraints। सिर्फ़ यही file tables और TypeORM decorators के बारे में जानती है।</dd>
       <dt>Entity से फ़र्क</dt><dd>दोनों का नाम <code>Student</code> है, पर ये <b>अलग चीज़ें</b> हैं। Entity business है (कोई decorator नहीं), Model database है (<code>@Column</code>, <code>@Entity</code>)।</dd>
-      <dt>ध्यान दें</dt><dd>Property का नाम <code>_id</code> है पर column का नाम <code>id</code>, ताकि API response Mongo version जैसा ही रहे। इस class में कोई बदलाव करें तो migration SQL भी साथ में बदलें।</dd>
+      <dt>ध्यान दें</dt><dd>Property का नाम <code>_id</code> है पर column का नाम <code>id</code>, ताकि API response Mongo version जैसा ही रहे। इस class में कोई बदलाव करें तो <code>npm run migration:generate</code> से नई migration बनाइए (<a href="#migrations">section 14</a>)।</dd>
     </dl>
 <pre><code class="ts">@Entity({ name: "students" })
 @Unique("uq_students_reg_number", ["reg_number"])
@@ -813,6 +819,19 @@ export class Student {
   @Column({ type: "timestamptz" }) dob: Date;
   @CreateDateColumn({ name: "created_at", type: "timestamptz" }) created_at: Date;
 }</code></pre>
+  </div>
+
+  <!-- data-source -->
+  <div class="card filecard infra">
+    <h3>🗂️ configuration/data-source.ts + migrations/ <span class="tag t-infra">Migration CLI</span></h3>
+    <p><code>data-source.ts</code> सिर्फ़ TypeORM CLI (<code>npm run migration:*</code>) के लिए है, app इसे इस्तेमाल नहीं करता। यह <code>.env.dev</code> से <code>DATABASE_URL</code> पढ़ता है, models <code>frameworks/postgres/model/</code> से और migration files <code>src/migrations/</code> से लेता है। पूरा तरीका <a href="#migrations">section 14</a> में है।</p>
+<pre><code class="ts">export const connectionSource = new DataSource({
+  type: "postgres",
+  url: process.env.DATABASE_URL,                     // .env.dev या .env.prod
+  entities: ["src/frameworks/postgres/model/*.ts"],  // table कैसी होनी चाहिए
+  migrations: ["src/migrations/*.ts"],               // DB को वहाँ तक लाने वाली SQL
+  synchronize: false,
+});</code></pre>
   </div>
 
   <!-- data services module -->
@@ -1036,7 +1055,7 @@ async createStudent(dto: CreateStudentDto) {
       <div class="fnode" data-i="6"><div class="fn-t">🔪 Mapping: DTO → Entity <span class="tag t-app">App</span></div><div class="fn-f">student.use-case.ts → private toNewStudent()</div></div>
       <div class="fnode" data-i="7"><div class="fn-t">📋 dataServices.students.create() <span class="tag t-core">Contract</span></div><div class="fn-f">core/abstracts/*.ts → असल में PostgresDataServices</div></div>
       <div class="fnode" data-i="8"><div class="fn-t">📦 PostgresGenericRepository.create() <span class="tag t-infra">Infra</span></div><div class="fn-f">frameworks/postgres/postgres-generic-repository.ts</div></div>
-      <div class="fnode" data-i="9"><div class="fn-t">🐘 TypeORM → INSERT INTO students <span class="tag t-infra">Infra</span></div><div class="fn-f">frameworks/postgres/model/student.ts · migrations/*.sql</div></div>
+      <div class="fnode" data-i="9"><div class="fn-t">🐘 TypeORM → INSERT INTO students <span class="tag t-infra">Infra</span></div><div class="fn-f">frameworks/postgres/model/student.ts · src/migrations/*.ts</div></div>
       <div class="fnode" data-i="10"><div class="fn-t">📮 वापसी: HttpResponse.ok → 201 JSON</div><div class="fn-f">controllers/common/http-response.ts</div></div>
       <div class="fnode err" data-i="11"><div class="fn-t">☎️ Error रास्ता: GlobalExceptionFilter</div><div class="fn-f">400 (validation) · 409 (duplicate) · 500 (अनजाना)</div></div>
     </div>
@@ -1105,7 +1124,7 @@ async createStudent(dto: CreateStudentDto) {
     </li>
     <li>
       <h4>Table और column देखिए</h4>
-      <p><code>frameworks/postgres/model/student.ts</code> में columns और constraints हैं, और <code>migrations/*.sql</code> में असली SQL है।</p>
+      <p><code>frameworks/postgres/model/student.ts</code> में columns और constraints हैं, और <code>src/migrations/*.ts</code> में असली SQL है (<code>npm run migration:generate</code> से बनती है)।</p>
     </li>
     <li>
       <h4>Wiring verify कीजिए (जब कुछ काम न करे)</h4>
@@ -1123,7 +1142,7 @@ async createStudent(dto: CreateStudentDto) {
     <tr><td>Success का JSON shape?</td><td><code>controllers/common/http-response.ts</code></td></tr>
     <tr><td><code>dob</code> string से Date कहाँ बनता है?</td><td><code>student.use-case.ts</code> → <code>toNewStudent()</code> → <code>parseDdMmYyyy()</code></td></tr>
     <tr><td>SQL query कहाँ चलती है?</td><td><code>frameworks/postgres/postgres-generic-repository.ts</code></td></tr>
-    <tr><td>Table structure?</td><td><code>frameworks/postgres/model/student.ts</code> + <code>migrations/</code></td></tr>
+    <tr><td>Table structure?</td><td><code>frameworks/postgres/model/student.ts</code> + <code>src/migrations/</code></td></tr>
     <tr><td>Swagger का text कहाँ है?</td><td><code>student.controller.ts</code> में हर method के ऊपर (<code>@ApiOperation</code>, <code>@ApiResponse</code>), और fields के लिए DTO का <code>@ApiProperty</code></td></tr>
     <tr><td>DB URL / secret?</td><td><code>.env.dev</code>, <code>services/config/</code></td></tr>
     <tr><td>सारे endpoints एक साथ?</td><td>Dev में browser पर <code>http://localhost:3005/api</code> (Swagger)</td></tr>
@@ -1279,11 +1298,11 @@ expect(fakeDataServices.students.create).not.toHaveBeenCalled();</code></pre>
   <h2><span class="num">13</span>नया feature कैसे जोड़ें (उदाहरण: Teacher)</h2>
   <p class="sub">अंदर से बाहर की ओर चलिए: पहले core, फिर infra, फिर use-case, फिर controller।</p>
   <ol class="track">
-    <li><h4>Migration लिखिए <span class="tag t-infra">DB</span></h4><p><code>migrations/2026xxxx_create_teachers.sql</code> में <code>CREATE TABLE teachers (...)</code> लिखकर उसे apply कीजिए।</p></li>
     <li><h4>Entity बनाइए <span class="tag t-core">Core</span></h4><p><code>core/entities/teacher.entity.ts</code> एक plain class होगी, और उसे <code>core/entities/index.ts</code> से export कीजिए।</p></li>
     <li><h4>DTO बनाइए <span class="tag t-core">Core</span></h4><p><code>core/dtos/teacher.dto.ts</code> में <code>CreateTeacherDto</code> (validators के साथ) और <code>UpdateTeacherDto extends PartialType(...)</code> लिखिए।</p></li>
     <li><h4>Contract में जोड़िए <span class="tag t-core">Core</span></h4><p><code>IDataServices</code> में <code>abstract readonly teachers: IGenericRepository&lt;Teacher&gt;;</code> जोड़िए।</p></li>
     <li><h4>Model बनाइए <span class="tag t-infra">Infra</span></h4><p><code>frameworks/postgres/model/teacher.ts</code> में <code>@Entity({ name: "teachers" })</code> वाली class बनाइए।</p></li>
+    <li><h4>Migration लिखिए <span class="tag t-infra">DB</span></h4><p>Model बनाने के बाद <code>npm run migration:generate</code> चलाइए, बनी हुई file check कीजिए, फिर <code>npm run migration:run</code> से apply कीजिए। पूरा तरीका <a href="#migrations">section 14</a> में है।</p></li>
     <li><h4>Postgres में wire कीजिए <span class="tag t-infra">Infra</span></h4><p><code>TypeOrmModule.forFeature([Student, Teacher])</code> में Teacher जोड़िए, फिर <code>PostgresDataServices</code> में <code>@InjectRepository(TeacherModel)</code> और <code>this.teachers = new PostgresGenericRepository(...)</code> लिखिए।</p></li>
     <li><h4>Use-case <span class="tag t-app">App</span></h4><p><code>use-cases/teacher/teacher.use-case.ts</code> में नियम लिखिए। DTO को Entity में बदलना हो तो उसी file में <code>private</code> mapping method रखिए। गलती पर सिर्फ़ <code>NotFoundError</code> या <code>ConflictError</code> फेंकिए।</p></li>
     <li><h4>Use-case module <span class="tag t-app">App</span></h4><p><code>TeacherUseCasesModule</code> बनाइए: <code>imports: [DataServicesModule]</code>, <code>providers</code>, <code>exports</code>।</p></li>
@@ -1292,9 +1311,66 @@ expect(fakeDataServices.students.create).not.toHaveBeenCalled();</code></pre>
   </ol>
 </section>
 
-<!-- ============================ 14 MISTAKES ============================ -->
+<!-- ============================ 14 MIGRATIONS ============================ -->
+<section id="migrations">
+  <h2><span class="num">14</span>Database migrations (TypeORM)</h2>
+  <p class="sub">Table बनाना या बदलना हमेशा migration file से होता है। App खुद कभी table नहीं बदलता (<code>synchronize: false</code>)।</p>
+
+  <h3>Migration क्या है?</h3>
+  <p>Migration <code>src/migrations/</code> में एक TypeScript file है जिसमें दो methods होते हैं: <code>up()</code> बदलाव लगाता है और <code>down()</code> उसे वापस लेता है। File के नाम में timestamp होता है, इसलिए files सही क्रम में चलती हैं। Database में <code>migrations</code> नाम की table याद रखती है कि कौन-सी file चल चुकी है, ताकि कोई file दो बार न चले।</p>
+
+  <div class="tbl-wrap"><table>
+    <tr><th>चीज़</th><th>काम</th></tr>
+    <tr><td><code>frameworks/postgres/model/*.ts</code></td><td>Table <b>कैसी होनी चाहिए</b> (सच का source)</td></tr>
+    <tr><td><code>src/migrations/*.ts</code></td><td>Database को उस हालत तक <b>लाने वाली SQL</b></td></tr>
+    <tr><td><code>src/configuration/data-source.ts</code></td><td>CLI का DB connection: <code>.env.dev</code> (या <code>:prod</code> scripts में <code>.env.prod</code>)</td></tr>
+    <tr><td><code>migrations</code> table (DB में)</td><td>कौन-सी migration लग चुकी है, उसका रिकॉर्ड</td></tr>
+  </table></div>
+
+  <h3>रोज़ का workflow</h3>
+  <ol class="track">
+    <li><h4>Model बदलिए <span class="tag t-infra">Infra</span></h4><p>जैसे <code>model/student.ts</code> में नया column: <code>@Column({ type: "varchar", length: 15, nullable: true }) phone: string;</code></p></li>
+    <li><h4>npm run migration:generate <span class="tag t-infra">DB</span></h4><p>TypeORM model और dev DB की तुलना करके फ़र्क की SQL वाली file बनाता है: <code>src/migrations/&lt;timestamp&gt;-GeneratedMigration.ts</code>। कोई फ़र्क न हो तो <i>"No changes in database schema were found"</i> आता है।</p></li>
+    <li><h4>File पढ़िए <span class="tag t-infra">DB</span></h4><p>देखिए कि SQL वही कर रही है जो आप चाहते हैं। <code>DROP COLUMN</code> या <code>DROP TABLE</code> दिखे तो रुकिए, उससे data जा सकता है।</p></li>
+    <li><h4>npm run migration:run <span class="tag t-infra">DB</span></h4><p>Dev DB पर लगाइए, फिर app चलाकर test कीजिए।</p></li>
+    <li><h4>Commit <span class="tag t-comp">Git</span></h4><p>Model और उसकी migration file एक ही commit में रखिए।</p></li>
+    <li><h4>npm run migration:run:prod <span class="tag t-infra">DB</span></h4><p>वही files production DB पर लगती हैं, इसलिए dev और prod एक जैसे रहते हैं।</p></li>
+  </ol>
+
+  <h3>Generate से बनी file कैसी दिखती है</h3>
+<pre><code class="ts">export class GeneratedMigration1794400000000 implements MigrationInterface {
+  name = "GeneratedMigration1794400000000";
+
+  public async up(queryRunner: QueryRunner): Promise&lt;void&gt; {
+    await queryRunner.query(`ALTER TABLE "students" ADD "phone" character varying(15)`);
+  }
+
+  public async down(queryRunner: QueryRunner): Promise&lt;void&gt; {
+    await queryRunner.query(`ALTER TABLE "students" DROP COLUMN "phone"`);
+  }
+}</code></pre>
+
+  <h3>सारे commands</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>Command</th><th>क्या करता है</th></tr>
+    <tr><td><code>npm run migration:generate</code></td><td>Models और dev DB का फ़र्क देखकर नई migration file बनाता है</td></tr>
+    <tr><td><code>npm run migration:create</code></td><td>खाली migration बनाता है, जिसमें SQL आप खुद लिखते हैं (जैसे data fix)</td></tr>
+    <tr><td><code>npm run migration:run</code> / <code>:prod</code></td><td>जो migrations अभी तक नहीं चलीं, उन्हें क्रम से चलाता है</td></tr>
+    <tr><td><code>npm run migration:revert</code> / <code>:prod</code></td><td>आख़िरी चली migration को undo करता है (उसका <code>down()</code>)</td></tr>
+    <tr><td><code>npm run migration:show</code> / <code>:prod</code></td><td>List: <code>[X]</code> लग चुकी, <code>[ ]</code> बाकी</td></tr>
+  </table></div>
+
+  <div class="note info"><b>पहली migration हाथ से क्यों लिखी है?</b><code>1794360363000-CreateStudents.ts</code> में <code>CREATE TABLE IF NOT EXISTS</code> है, क्योंकि dev DB पर <code>students</code> table पहले से पुरानी SQL file से बन चुकी थी। नए या खाली DB पर यह table बनाती है। जहाँ table पहले से है, वहाँ यह बस "चल चुकी" दर्ज हो जाती है। आगे की सारी migrations <code>migration:generate</code> से बनाइए।</div>
+
+  <div class="note bad"><b>तीन नियम</b>
+    1. जो migration किसी भी DB पर चल चुकी है, उसे कभी edit मत कीजिए। गलती ठीक करनी हो तो नई migration बनाइए।<br>
+    2. Generate हमेशा dev DB से तुलना करता है। इसलिए पहले <code>migration:show</code> देखिए और बाकी migrations <code>migration:run</code> से लगा लीजिए, वरना नई file में पुराने बदलाव भी दोबारा आ जाएँगे।<br>
+    3. <code>migration:revert</code> सिर्फ़ आख़िरी migration undo करता है, और इसके <code>down()</code> से data जा सकता है। Production पर सोच-समझकर चलाइए।</div>
+</section>
+
+<!-- ============================ 15 MISTAKES ============================ -->
 <section id="mistakes">
-  <h2><span class="num">14</span>Juniors की आम गलतियाँ</h2>
+  <h2><span class="num">15</span>Juniors की आम गलतियाँ</h2>
   <div class="grid g2">
     <div class="card"><h4 style="margin-top:0">❌ Controller में business logic</h4><p>Controller में <code>if (existing) ...</code> या DB call लिखना। ✅ सही तरीका: controller सिर्फ़ use-case call करे।</p></div>
     <div class="card"><h4 style="margin-top:0">❌ Use-case में <code>HttpException</code></h4><p><code>throw new NotFoundException()</code> (Nest का HTTP error)। ✅ <code>throw new NotFoundError("Student")</code> (domain error) फेंकिए, ताकि status code filter तय करे।</p></div>
@@ -1304,12 +1380,14 @@ expect(fakeDataServices.students.create).not.toHaveBeenCalled();</code></pre>
     <div class="card"><h4 style="margin-top:0">❌ Provider register करना भूलना</h4><p>इससे "Nest can't resolve dependencies" error आता है। ✅ Class को module के <code>providers</code> में डालिए, और दूसरे module में चाहिए तो <code>exports</code> में भी।</p></div>
     <div class="card"><h4 style="margin-top:0">❌ Controller को AppModule में न जोड़ना</h4><p>इससे route 404 देता है। ✅ <code>controllers: [...]</code> में जोड़िए।</p></div>
     <div class="card"><h4 style="margin-top:0">❌ Production में <code>synchronize: true</code></h4><p>इससे TypeORM खुद table बदल देता है और data जा सकता है। ✅ Migrations इस्तेमाल कीजिए, जैसा यह project करता है।</p></div>
+    <div class="card"><h4 style="margin-top:0">❌ चल चुकी migration को edit करना</h4><p>जिस DB पर वह पहले चल चुकी है, वहाँ बदला हुआ हिस्सा कभी नहीं चलेगा, और dev और prod अलग हो जाएँगे। ✅ नई migration बनाइए।</p></div>
+    <div class="card"><h4 style="margin-top:0">❌ Generated file बिना पढ़े run करना</h4><p>Model में column का नाम बदलें तो TypeORM उसे <code>DROP COLUMN</code> + <code>ADD COLUMN</code> समझता है, और पुराना data चला जाता है। ✅ हर file पढ़िए। Rename हो तो SQL को हाथ से <code>RENAME COLUMN</code> कर दीजिए।</p></div>
   </div>
 </section>
 
-<!-- ============================ 15 EVCITY ============================ -->
+<!-- ============================ 16 EVCITY ============================ -->
 <section id="evcity">
-  <h2><span class="num">15</span>evcityride_backend से तुलना (audit)</h2>
+  <h2><span class="num">16</span>evcityride_backend से तुलना (audit)</h2>
   <p class="sub">यह project evcityride के ढाँचे पर बना है: वही folders, वही <code>IDataServices</code> + <code>IGenericRepository</code>, और हर use-case folder में 2 files। फ़र्क इतना है कि कुछ जगह evcityride में layers आपस में मिल गई हैं, और यहाँ उन्हें अलग रखा गया है।</p>
 
   <h3>जो दोनों में एक जैसा है ✅</h3>
@@ -1336,9 +1414,9 @@ expect(fakeDataServices.students.create).not.toHaveBeenCalled();</code></pre>
   <div class="note info"><b>मतलब यह नहीं कि evcityride गलत है</b>वह एक बड़ा, चलता हुआ production project है, और उसमें ये shortcuts जल्दी काम निकालने के लिए लिए गए होंगे। नया code लिखते वक्त इस project वाला तरीका अपनाइए। पुराना code तभी बदलिए जब उस हिस्से को वैसे भी छूना हो।</div>
 </section>
 
-<!-- ============================ 16 GLOSSARY ============================ -->
+<!-- ============================ 17 GLOSSARY ============================ -->
 <section id="glossary">
-  <h2><span class="num">16</span>शब्दकोश</h2>
+  <h2><span class="num">17</span>शब्दकोश</h2>
   <div class="tbl-wrap"><table>
     <tr><th>शब्द</th><th>आसान मतलब</th></tr>
     <tr><td>Decorator</td><td><code>@</code> से शुरू होने वाला sticker जो class या method के बारे में Nest को जानकारी देता है</td></tr>
@@ -1356,7 +1434,8 @@ expect(fakeDataServices.students.create).not.toHaveBeenCalled();</code></pre>
     <tr><td>Pipe</td><td>Data को जाँचने या बदलने वाला (ValidationPipe)</td></tr>
     <tr><td>Guard</td><td>अंदर जाने देना है या नहीं, यह तय करता है (AuthGuard)</td></tr>
     <tr><td>Exception Filter</td><td>Error को पकड़कर साफ़ response बनाता है</td></tr>
-    <tr><td>Migration</td><td>Table बनाने या बदलने वाली SQL file, version के साथ</td></tr>
+    <tr><td>Migration</td><td>Table बनाने या बदलने वाली file (<code>src/migrations/</code>), <code>up()</code> लगाता है और <code>down()</code> वापस लेता है</td></tr>
+    <tr><td>Data source</td><td>TypeORM CLI का DB connection (<code>src/configuration/data-source.ts</code>)</td></tr>
     <tr><td>Dependency Inversion</td><td>ऊपर वाला code abstract पर निर्भर रहे, concrete पर नहीं</td></tr>
     <tr><td>Composition root</td><td>वह जगह जहाँ सारे टुकड़े आपस में जोड़े जाते हैं (<code>app.module.ts</code>)</td></tr>
   </table></div>

@@ -20,8 +20,8 @@ const trim: ValueTransformer = {
  * This is the only place that knows about tables, columns and TypeORM
  * decorators. The core Student entity stays database-free.
  *
- * The table itself is created by migrations/20261111012603_create_students.sql.
- * Keep this class and the migration files in step: change both together.
+ * The table itself is created by src/migrations/1794360363000-CreateStudents.ts.
+ * After changing this class, run `npm run migration:generate` and commit both together.
  */
 @Entity({ name: "students" })
 @Unique("uq_students_reg_number", ["reg_number"])
